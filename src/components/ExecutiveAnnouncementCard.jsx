@@ -5,19 +5,52 @@ import {
   Calendar,
   AlertCircle,
   Info,
-  Award,
   Bell,
   CheckCircle2,
   Building2,
 } from 'lucide-react';
+import OfficialLogo from './OfficialLogo.jsx';
+import SafeImage from './SafeImage.jsx';
 
 /**
- * DDO / Admin Executive Announcement Bulletin Card
- * In strict compliance with:
- * - docs/LANDING_PAGE.md (Authoritative Public Gateway & Transparency Engine)
- * - docs/DESIGN.md (V2.2 Unified Government Green Design System: Green #4B7F3A, Soft Surface #F2F8EF, Forest #102619)
- * - docs/CODE_QUALITY_AND_NAMING_STANDARDS.md (Meaningful, context-aware naming)
+ * Formats internal administrative role strings into clear public-facing civic designations.
  */
+function formatPublicAuthorityTitle(rawDesignation) {
+  const cleaned = typeof rawDesignation === 'string' ? rawDesignation.trim() : '';
+  if (!cleaned) {
+    return 'Education Directorate Administration';
+  }
+
+  const normalizedUpper = cleaned.toUpperCase();
+  if (
+    normalizedUpper.includes('ROOT ADMINISTRATOR') ||
+    normalizedUpper.includes('BREAK-GLASS') ||
+    normalizedUpper.includes('ROOT_ADMIN') ||
+    normalizedUpper.includes('PLATFORM ROOT')
+  ) {
+    return 'Education Directorate Administration';
+  }
+  if (normalizedUpper === 'SUPER_ADMIN') {
+    return 'Director of Education Services';
+  }
+  if (normalizedUpper === 'ADMIN') {
+    return 'Town Education Administration';
+  }
+
+  return cleaned;
+}
+
+/**
+ * Splits multi-paragraph notice text cleanly while preserving every line of the original text.
+ */
+function splitNoticeParagraphs(rawMessage) {
+  if (typeof rawMessage !== 'string') return [];
+  return rawMessage
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
 export default function ExecutiveAnnouncementCard({
   initialAnnouncement = null,
 }) {
@@ -46,7 +79,6 @@ export default function ExecutiveAnnouncementCard({
     };
   }, []);
 
-  // Return null if no active announcement exists to preserve clean layout
   if (!activeAnnouncement) {
     return null;
   }
@@ -55,160 +87,168 @@ export default function ExecutiveAnnouncementCard({
     CRITICAL: {
       badgeBackgroundColor: '#FEE2E2',
       badgeBorderColor: '#FCA5A5',
-      badgeTextColor: '#DC2626',
-      iconElement: <AlertCircle className="w-3.5 h-3.5" />,
-      label: 'URGENT EXECUTIVE ORDER',
+      badgeTextColor: '#B91C1C',
+      iconElement: <AlertCircle className="w-3.5 h-3.5 shrink-0" />,
+      label: 'Urgent Executive Order',
       shouldPulse: true,
     },
     HOLIDAY: {
       badgeBackgroundColor: '#E3F0DC',
       badgeBorderColor: '#C9DFBC',
-      badgeTextColor: '#4B7F3A',
-      iconElement: <Calendar className="w-3.5 h-3.5" />,
-      label: 'OFFICIAL GAZETTED HOLIDAY',
+      badgeTextColor: '#1B3E20',
+      iconElement: <Calendar className="w-3.5 h-3.5 shrink-0" />,
+      label: 'Official Gazetted Holiday',
       shouldPulse: false,
     },
     INFO: {
       badgeBackgroundColor: '#E3F0DC',
       badgeBorderColor: '#C9DFBC',
-      badgeTextColor: '#4B7F3A',
-      iconElement: <Info className="w-3.5 h-3.5" />,
-      label: 'DEPARTMENTAL DIRECTIVE',
+      badgeTextColor: '#1B3E20',
+      iconElement: <Info className="w-3.5 h-3.5 shrink-0" />,
+      label: 'Departmental Directive',
       shouldPulse: false,
     },
     EVENT: {
       badgeBackgroundColor: '#E3F0DC',
       badgeBorderColor: '#C9DFBC',
-      badgeTextColor: '#4B7F3A',
-      iconElement: <Bell className="w-3.5 h-3.5" />,
-      label: 'TOWN EDUCATIONAL EVENT',
+      badgeTextColor: '#1B3E20',
+      iconElement: <Bell className="w-3.5 h-3.5 shrink-0" />,
+      label: 'Town Educational Event',
       shouldPulse: false,
     },
   };
 
   const currentCategory =
     categoryStyles[activeAnnouncement.type] || categoryStyles.INFO;
+  const publicAuthorityTitle = formatPublicAuthorityTitle(
+    activeAnnouncement.announcerDesignation
+  );
+  const messageParagraphs = splitNoticeParagraphs(activeAnnouncement.message);
 
   return (
     <section
       id="announcement"
-      className="py-12 px-4 sm:px-6 lg:px-8"
-      style={{ backgroundColor: '#F8FBFD' }}
+      className="section-padding"
+      style={{ backgroundColor: '#F8FAF7' }}
     >
       <div className="section-container">
         {/* Section Header */}
-        <div className="text-center mb-8">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="section-label justify-center">
-            <Building2 className="w-3.5 h-3.5" />
+            <Building2 className="w-3.5 h-3.5 shrink-0" />
             Town Directorate Notice
           </span>
-          <h2
-            className="text-2xl sm:text-3xl font-bold tracking-tight mt-1"
-            style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-          >
+          <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
             Executive Leadership Bulletin
           </h2>
-          <p
-            className="text-sm mt-2 max-w-xl mx-auto"
-            style={{ color: '#526477' }}
-          >
+          <p className="text-sm sm:text-base mt-2.5 leading-relaxed" style={{ color: '#445668' }}>
             Authoritative directives, gazette orders, and official notices issued
             directly by the Town Education Directorate.
           </p>
         </div>
 
         {/* Master Announcement Card */}
-        <div
-          className="rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden transition-all"
+        <article
+          className="rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden"
           style={{
-            backgroundColor: 'rgba(255, 255, 255, 0.75)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-            border: '1px solid rgba(75, 127, 58, 0.14)',
-            boxShadow: '0 16px 40px rgba(16, 38, 25, 0.06)',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid rgba(75, 127, 58, 0.16)',
+            boxShadow: '0 14px 36px rgba(16, 38, 25, 0.06)',
           }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Column: Official Announcer Profile (4 Cols) */}
-            <div className="lg:col-span-4 flex flex-col items-center sm:items-start text-center sm:text-left border-b lg:border-b-0 lg:border-r pb-6 lg:pb-0 lg:pr-8 border-slate-200/80">
-              <div className="relative mb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+            {/* Issuing Authority Panel */}
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center sm:items-center lg:items-start text-center sm:text-left gap-4 pb-6 lg:pb-0 lg:pr-8 border-b lg:border-b-0 lg:border-r border-[#4B7F3A]/15">
+              <div className="relative shrink-0">
                 {activeAnnouncement.announcerPhotoUrl ? (
-                  <img
-                    src={activeAnnouncement.announcerPhotoUrl}
-                    alt={activeAnnouncement.announcerName}
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shadow-md"
-                    style={{
-                      border: '3px solid #FFFFFF',
-                      boxShadow: '0 8px 24px rgba(75, 127, 58, 0.12)',
-                    }}
-                  />
-                ) : (
                   <div
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center shadow-md"
+                    className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shadow-sm"
                     style={{
-                      background: 'linear-gradient(135deg, #4B7F3A 0%, #102619 100%)',
-                      border: '3px solid #FFFFFF',
+                      border: '2px solid #C9DFBC',
+                      backgroundColor: '#F2F8EF',
                     }}
                   >
-                    <Award className="w-10 h-10 text-white" />
+                    <SafeImage
+                      src={activeAnnouncement.announcerPhotoUrl}
+                      alt={activeAnnouncement.announcerName || 'Education Directorate Authority'}
+                      fallbackVariant="avatar"
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center p-3 shadow-sm"
+                    style={{
+                      backgroundColor: '#F2F8EF',
+                      border: '1.5px solid #C9DFBC',
+                    }}
+                  >
+                    <OfficialLogo
+                      variant="custom"
+                      useTransparent={true}
+                      className="w-14 h-14 sm:w-16 sm:h-16"
+                      alt="TMC Liaquatabad Official Emblem"
+                    />
                   </div>
                 )}
-                {/* Official Verification Checkmark Badge */}
+
                 <div
                   className="absolute -bottom-1.5 -right-1.5 p-1 rounded-full shadow-sm"
-                  style={{ backgroundColor: '#4B7F3A' }}
-                  title="Officially Verified Government Dignitary"
+                  style={{ backgroundColor: '#38662D' }}
+                  aria-hidden="true"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
                 </div>
               </div>
 
-              <h3
-                className="text-lg font-bold"
-                style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-              >
-                {activeAnnouncement.announcerName}
-              </h3>
-              <p
-                className="text-xs font-semibold mt-0.5"
-                style={{ color: '#4B7F3A' }}
-              >
-                {activeAnnouncement.announcerDesignation}
-              </p>
-              <p
-                className="text-[11px] mt-1"
-                style={{ color: '#8094A8' }}
-              >
-                Education Directorate • Liaquatabad Town Centre (DMC)
-              </p>
+              <div className="min-w-0">
+                <h3
+                  className="text-base sm:text-lg font-bold leading-snug"
+                  style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
+                >
+                  {activeAnnouncement.announcerName || 'Municipal Education Office'}
+                </h3>
+                <p
+                  className="text-xs sm:text-sm font-semibold mt-0.5 leading-snug m-0"
+                  style={{ color: '#38662D' }}
+                >
+                  {publicAuthorityTitle}
+                </p>
+                <p
+                  className="text-xs mt-1 leading-snug m-0"
+                  style={{ color: '#4E6275' }}
+                >
+                  Education Directorate • Liaquatabad Town Centre
+                </p>
 
-              <div
-                className="mt-4 px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-wide uppercase inline-flex items-center gap-1.5"
-                style={{
-                  backgroundColor: 'rgba(75, 127, 58, 0.08)',
-                  color: '#4B7F3A',
-                  border: '1px solid rgba(75, 127, 58, 0.20)',
-                }}
-              >
-                <CheckCircle2 className="w-3 h-3" />
-                Verified Municipal Authority
+                <div
+                  className="mt-3 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide inline-flex items-center gap-1.5"
+                  style={{
+                    backgroundColor: '#F2F8EF',
+                    color: '#1B3E20',
+                    border: '1px solid #C9DFBC',
+                  }}
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: '#38662D' }} />
+                  <span>Verified Municipal Notice</span>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Directive Title, Message & Event Details (8 Cols) */}
-            <div className="lg:col-span-8 flex flex-col justify-between">
+            {/* Official Notice Body */}
+            <div className="lg:col-span-8 flex flex-col justify-between min-w-0">
               <div>
-                {/* Category & Date Badges */}
+                {/* Category & Effective Date Metadata */}
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase ${
                       currentCategory.shouldPulse ? 'animate-pulse' : ''
                     }`}
                     style={{
                       backgroundColor: currentCategory.badgeBackgroundColor,
                       border: `1px solid ${currentCategory.badgeBorderColor}`,
                       color: currentCategory.badgeTextColor,
-                      fontSize: '0.65rem',
                     }}
                   >
                     {currentCategory.iconElement}
@@ -219,60 +259,70 @@ export default function ExecutiveAnnouncementCard({
                     <span
                       className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
                       style={{
-                        backgroundColor: 'rgba(16, 32, 51, 0.04)',
-                        border: '1px solid rgba(16, 32, 51, 0.08)',
-                        color: '#526477',
-                        fontSize: '0.65rem',
+                        backgroundColor: '#F2F8EF',
+                        border: '1px solid rgba(75, 127, 58, 0.18)',
+                        color: '#1B3E20',
                       }}
                     >
-                      <Calendar className="w-3 h-3 text-slate-500" />
-                      Effective Date: {activeAnnouncement.eventDate}
+                      <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: '#38662D' }} />
+                      <span>Effective Date: {activeAnnouncement.eventDate}</span>
                     </span>
                   )}
                 </div>
 
-                {/* Directive Title */}
+                {/* Directive Headline */}
                 <h3
-                  className="text-xl sm:text-2xl font-extrabold leading-snug"
+                  className="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight"
                   style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                 >
                   {activeAnnouncement.title}
                 </h3>
 
-                {/* Directive Full Message Body */}
-                <p
-                  className="text-sm sm:text-base mt-3.5 leading-relaxed whitespace-pre-line"
-                  style={{ color: '#526477' }}
-                >
-                  {activeAnnouncement.message}
-                </p>
+                {/* Long-Form Notice Copy with Structured Paragraph Rhythm */}
+                <div className="mt-4 space-y-3.5 max-w-[68ch]">
+                  {messageParagraphs.length > 0 ? (
+                    messageParagraphs.map((paragraphText, paragraphIndex) => (
+                      <p
+                        key={paragraphIndex}
+                        className="text-sm sm:text-base leading-relaxed whitespace-pre-line m-0"
+                        style={{ color: '#334155' }}
+                      >
+                        {paragraphText}
+                      </p>
+                    ))
+                  ) : (
+                    <p
+                      className="text-sm sm:text-base leading-relaxed whitespace-pre-line m-0"
+                      style={{ color: '#334155' }}
+                    >
+                      {activeAnnouncement.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              {/* Official Seal / Footer Note */}
+              {/* Gazette Metadata Footer */}
               <div
-                className="mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs"
-                style={{ borderTop: '1px solid rgba(75, 127, 58, 0.10)' }}
+                className="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                style={{ borderTop: '1px solid rgba(75, 127, 58, 0.14)' }}
               >
-                <span
-                  className="font-medium flex items-center gap-1.5"
-                  style={{ color: '#8094A8', fontSize: '0.6875rem' }}
-                >
-                  <span>Government Gazette Reference:</span>
-                  <strong style={{ color: '#102033' }}>
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5" style={{ color: '#4E6275' }}>
+                  <span className="font-medium">Government Gazette Reference:</span>
+                  <strong className="font-mono text-xs" style={{ color: '#102033' }}>
                     DMC-LQT/EDU/{new Date().getFullYear()}
                   </strong>
-                </span>
+                </div>
 
                 <span
-                  className="text-[11px] font-semibold"
-                  style={{ color: '#4B7F3A' }}
+                  className="text-xs font-semibold shrink-0"
+                  style={{ color: '#38662D' }}
                 >
                   Official Public Education Gateway
                 </span>
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   );

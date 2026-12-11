@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Camera } from 'lucide-react';
+import SafeImage from './SafeImage.jsx';
 
 export default function CampusLifeGallery() {
   const galleryItems = [
@@ -44,61 +45,65 @@ export default function CampusLifeGallery() {
   ];
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: '#F8FBFD' }}>
+    <section
+      id="gallery"
+      className="section-padding"
+      style={{ backgroundColor: '#F8FAF7' }}
+    >
       <div className="section-container">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="section-label justify-center">
-            <Camera className="w-3.5 h-3.5" style={{ color: '#4B7F3A' }} />
+            <Camera className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
             Campus Life & Learning Across Liaquatabad
           </span>
-          <h2
-            className="text-2xl sm:text-3xl font-bold mt-2"
-            style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-          >
-            Inside Our Public Schools & Laboratories
+          <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
+            Inside Our Public Schools &amp; Laboratories
           </h2>
-          <p className="text-sm mt-2" style={{ color: '#526477' }}>
-            A glimpse into classroom activities, STEM experiments, sports tournaments, and co-curricular creativity across our government schools.
+          <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
+            A glimpse into classroom activities, STEM experiments, sports tournaments, and
+            co-curricular creativity across our government schools.
           </p>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {galleryItems.map((galleryItem, galleryIndex) => (
-            <div
-              key={galleryIndex}
-              className="glass-card group relative h-64 overflow-hidden shadow-sm"
-              style={{
-                borderRadius: '24px',
-                border: '1px solid rgba(0,106,199,0.12)',
-              }}
+        {/* Gallery Grid with Uniform Aspect Ratio */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {galleryItems.map((galleryItem) => (
+            <figure
+              key={galleryItem.title}
+              className="glass-card glass-card-interactive group relative aspect-[4/3] overflow-hidden m-0 bg-[#F2F8EF]"
+              style={{ borderRadius: '20px' }}
             >
-              <img
+              <SafeImage
                 src={galleryItem.image}
                 alt={galleryItem.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                fallbackTitle={galleryItem.title}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent pointer-events-none"
+              />
 
-              <div className="absolute bottom-4 left-4 right-4 text-white">
+              <figcaption className="absolute bottom-4 left-4 right-4 text-white">
                 <span
-                  className="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white shadow-sm"
-                  style={{ backgroundColor: '#4B7F3A' }}
+                  className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white shadow-xs"
+                  style={{ backgroundColor: '#38662D' }}
                 >
                   {galleryItem.category}
                 </span>
                 <h3
-                  className="text-sm font-bold text-white mt-1 leading-snug"
+                  className="text-sm sm:text-base font-bold text-white mt-1.5 leading-snug m-0"
                   style={{ fontFamily: 'var(--font-inter)' }}
                 >
                   {galleryItem.title}
                 </h3>
-                <p className="text-[11px] text-slate-200 mt-0.5 font-medium">
+                <p className="text-xs text-slate-200 mt-0.5 font-medium m-0">
                   {galleryItem.school}
                 </p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

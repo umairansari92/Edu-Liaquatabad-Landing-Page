@@ -11,7 +11,7 @@ export const dynamicTeamData = [
     wing: 'Town Directorate',
     area: 'Town Liaquatabad Centre',
     experience: '22 Years Public Education Administration',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?w=400&auto=format&fit=crop&q=80',
     contactOffice: 'DDO Office, Liaquatabad No. 4, Karachi',
     quote: 'Committed to transparent governance, digital accountability, and academic excellence for every child in Liaquatabad.',
     featured: true,
@@ -71,7 +71,7 @@ export const dynamicTeamData = [
     wing: 'Secondary School Leadership',
     schoolName: 'Govt. Girls Secondary School Sharifabad',
     area: 'Sharifabad, Liaquatabad',
-    avatar: 'https://images.unsplash.com/photo-1580894732488-825585093080?w=400&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&auto=format&fit=crop&q=80',
     featured: true,
   },
   {

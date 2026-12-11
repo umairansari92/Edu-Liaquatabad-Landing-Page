@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /* ============================================================
-   DESIGN SYSTEM v2.1 — Education Department Liaquatabad DMC
-   GOVERNMENT GREEN PRIMARY THEME (October 2026)
+   DESIGN SYSTEM v2.2 — Education Department Liaquatabad DMC
+   GOVERNMENT GREEN PRIMARY THEME
    ============================================================ */
 
 :root {
@@ -14,83 +14,83 @@
   --green-200: #C9DFBC;
   --green-300: #A7C895;
   --green-400: #7FAE6A;
-  --green-500: #4B7F3A;  /* PRIMARY BRAND GREEN */
-  --green-600: #38662D;  /* Hover / High-Contrast Action */
-  --green-700: #294D22;  /* Deep Institutional Green */
+  --green-500: #4B7F3A;  /* PRIMARY BRAND GREEN (4.78:1 with white text) */
+  --green-600: #38662D;  /* Hover / High-Contrast Action (6.76:1) */
+  --green-700: #1B3E20;  /* Deep Institutional Green */
 
   /* Deep Government Forest Foundation Scale (Footers, High-Authority Foundations) */
   --forest-750: #183925;
-  --forest-800: #102619;  /* Footer / Deep Forest Ground */
+  --forest-800: #102619;
 
-  /* Neutral */
-  --surface:      #F8FBFD;
+  /* Neutral Surfaces & Accessible Ink Tokens (WCAG 2.2 AA >= 4.5:1) */
+  --surface:      #F8FAF7;
   --white:        #FFFFFF;
   --hero-bg:      #F2F8EF;
   --text-primary: #102033;
-  --text-body:    #526477;
-  --text-muted:   #8094A8;
+  --text-body:    #445668;
+  --text-muted:   #4E6275;
   --border:       rgba(16, 32, 51, 0.10);
   --border-brand: rgba(75, 127, 58, 0.16);
 
   /* Status */
   --status-active:  #4B7F3A;
-  --status-pending: #D97706;
+  --status-pending: #B45309;
   --status-danger:  #DC2626;
   --status-info:    #38662D;
-  --status-muted:   #6B7280;
+  --status-muted:   #4E6275;
 
   /* Font */
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-inter: var(--font-inter-next), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* ── Base Reset ──────────────────────────────────────────── */
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  font-family: var(--font-inter);
-  background-color: var(--surface);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
-}
+  body {
+    font-family: var(--font-inter);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
 
-/* ── Typography ──────────────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  font-weight: 700;
-  line-height: 1.2;
-  font-family: var(--font-inter);
-}
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: var(--font-inter);
+  }
 
-p {
-  color: var(--text-body);
-  line-height: 1.7;
-}
+  p {
+    color: var(--text-body);
+    line-height: 1.7;
+  }
 
-/* ── Selection ───────────────────────────────────────────── */
-::selection {
-  background-color: var(--green-500);
-  color: #ffffff;
-}
+  ::selection {
+    background-color: var(--green-500);
+    color: #ffffff;
+  }
 
-/* ── Focus Accessibility (WCAG 2.2) ─────────────────────── */
-:focus-visible {
-  outline: 3px solid var(--green-500);
-  outline-offset: 3px;
-  border-radius: 4px;
+  :focus-visible {
+    outline: 3px solid var(--green-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 /* ── Scrollbar ───────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--surface);
@@ -103,125 +103,207 @@ p {
   background: var(--green-500);
 }
 
-/* ── Glass Card (Standard) ───────────────────────────────── */
-.glass-card {
-  background: rgba(255, 255, 255, 0.70);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(75, 127, 58, 0.12);
-  box-shadow: 0 8px 30px rgba(16, 38, 25, 0.05);
-  border-radius: 16px;
+/* Layered inside @layer components so Tailwind responsive utilities (hidden, w-full, px-*, etc.) ALWAYS win */
+@layer components {
+  .section-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3vw, 2rem);
+    padding-right: clamp(1rem, 3vw, 2rem);
+  }
+
+  .section-padding {
+    padding-top: clamp(3rem, 6vw, 4.75rem);
+    padding-bottom: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .section-heading {
+    font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-600);
+    margin-bottom: 10px;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(75, 127, 58, 0.14);
+    box-shadow: 0 8px 28px rgba(16, 38, 25, 0.05);
+    border-radius: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .glass-card-interactive:hover {
+    border-color: rgba(75, 127, 58, 0.30);
+    box-shadow: 0 14px 36px rgba(16, 38, 25, 0.09);
+    transform: translateY(-2px);
+  }
+
+  .glass-navbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(75, 127, 58, 0.12);
+    box-shadow: 0 2px 20px rgba(16, 38, 25, 0.06);
+  }
+
+  .btn-primary {
+    background-color: var(--green-500);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 11px 22px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    font-family: var(--font-inter);
+    box-shadow: 0 4px 14px rgba(75, 127, 58, 0.22);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--green-600);
+    box-shadow: 0 6px 20px rgba(56, 102, 45, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--green-50);
+    border: 1.5px solid rgba(75, 127, 58, 0.28);
+    color: var(--green-700);
+    border-radius: 12px;
+    padding: 11px 22px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    font-family: var(--font-inter);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--green-500);
+    background: var(--green-100);
+  }
+
+  .btn-accent {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(75, 127, 58, 0.30);
+    color: var(--green-700);
+    border-radius: 12px;
+    padding: 10px 18px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    font-family: var(--font-inter);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-accent:hover {
+    background: var(--green-100);
+    border-color: var(--green-500);
+  }
+
+  .btn-supporting-green {
+    background-color: var(--green-600);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 10px 20px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    font-family: var(--font-inter);
+    transition: background-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-supporting-green:hover {
+    background-color: var(--green-700);
+  }
+
+  .badge-green-soft,
+  .badge-green {
+    background-color: var(--green-50);
+    color: var(--green-700);
+    border: 1px solid rgba(75, 127, 58, 0.25);
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .status-dot-active {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--green-500);
+    display: inline-block;
+  }
+
+  .status-dot-pending {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--status-pending);
+    display: inline-block;
+  }
 }
 
-.glass-card:hover {
-  border-color: rgba(75, 127, 58, 0.28);
-  box-shadow: 0 12px 40px rgba(16, 38, 25, 0.08);
-  transform: translateY(-3px);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* ── Glass Navbar ────────────────────────────────────────── */
-.glass-navbar {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(75, 127, 58, 0.10);
-  box-shadow: 0 1px 20px rgba(16, 38, 25, 0.04);
-}
-
-/* ── Primary Button (Government Green) ───────────────────── */
-.btn-primary {
-  background-color: var(--green-500);
-  color: #ffffff;
-  border-radius: 10px;
-  padding: 12px 24px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  font-family: var(--font-inter);
-  box-shadow: 0 4px 14px rgba(75, 127, 58, 0.25);
-  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-}
-.btn-primary:hover {
-  background-color: var(--green-600);
-  box-shadow: 0 6px 20px rgba(75, 127, 58, 0.35);
-  transform: translateY(-1px);
-}
-
-/* ── Secondary Button (Soft Green Surface / Outline) ──────── */
-.btn-secondary {
-  background: var(--green-50);
-  border: 1.5px solid rgba(75, 127, 58, 0.25);
-  color: var(--green-600);
-  border-radius: 10px;
-  padding: 12px 24px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  font-family: var(--font-inter);
-  transition: all 0.15s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  cursor: pointer;
-}
-.btn-secondary:hover {
-  border-color: var(--green-500);
-  background: var(--green-100);
-}
-
-/* ── Supporting Button (Government Forest) ────────────────── */
-.btn-supporting-green {
-  background-color: var(--green-600);
-  color: #ffffff;
-  border-radius: 10px;
-  padding: 10px 20px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  font-family: var(--font-inter);
-  transition: background-color 0.15s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-}
-.btn-supporting-green:hover {
-  background-color: var(--green-700);
-}
-
-/* ── Section Container ───────────────────────────────────── */
-.section-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-/* ── Section Label (eyebrow text) ────────────────────────── */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green-600);
-  margin-bottom: 12px;
-}
-
-/* ── Scroll Fade-in Animation ────────────────────────────── */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -233,39 +315,17 @@ p {
   animation: fadeInUp 0.4s ease-out forwards;
 }
 
-/* ── Status Dot ──────────────────────────────────────────── */
-.status-dot-active {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--green-500);
-  display: inline-block;
-}
-.status-dot-pending {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--status-pending);
-  display: inline-block;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* ── Badge Pills ─────────────────────────────────────────── */
-.badge-green-soft {
-  background-color: var(--green-50);
-  color: var(--green-600);
-  border: 1px solid rgba(75, 127, 58, 0.25);
-  border-radius: 100px;
-  padding: 3px 10px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.badge-green {
-  background-color: var(--green-50);
-  color: var(--green-600);
-  border: 1px solid rgba(75, 127, 58, 0.25);
-  border-radius: 100px;
-  padding: 3px 10px;
-  font-size: 0.7rem;
-  font-weight: 600;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

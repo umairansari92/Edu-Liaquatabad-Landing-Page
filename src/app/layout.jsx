@@ -1,9 +1,17 @@
+import { Inter } from 'next/font/google';
 import './globals.css';
 import AnnouncementBar from '../components/AnnouncementBar.jsx';
 import CivicNavbar from '../components/CivicNavbar.jsx';
 import CivicFooter from '../components/CivicFooter.jsx';
 import { fetchTownStats } from '../lib/fetchTownStats.js';
 import { SITE_URL } from '../lib/siteConfig.js';
+
+const interFont = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-inter-next',
+});
 
 export const viewport = {
   themeColor: '#29572D',
@@ -107,17 +115,22 @@ export default async function RootLayout({ children }) {
   const townStats = await fetchTownStats();
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${interFont.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body className="font-sans antialiased flex flex-col min-h-screen" style={{ backgroundColor: '#F8FBFD', color: '#102033' }}>
+      <body className="font-sans antialiased flex flex-col min-h-screen" style={{ backgroundColor: '#F8FAF7', color: '#102033' }}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:font-semibold focus:text-sm focus:text-white focus:shadow-lg"
+          style={{ backgroundColor: '#1B3E20' }}
+        >
+          Skip to main content
+        </a>
+
         {/* Dynamic Announcement Bar (Top) */}
         <AnnouncementBar
           initialAnnouncement={townStats.activeAnnouncement}
@@ -128,7 +141,7 @@ export default async function RootLayout({ children }) {
         <CivicNavbar />
 
         {/* Page Content */}
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
 
         {/* Official Civic Footer */}
         <CivicFooter />

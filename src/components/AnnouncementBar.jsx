@@ -5,11 +5,8 @@ import { AlertCircle, Calendar, Info, ChevronRight, Bell } from 'lucide-react';
 
 /**
  * Top Dynamic Announcement Bar
- * In strict compliance with docs/LANDING_PAGE.md (Section 01) and docs/DESIGN.md (Section 2.6):
- * - CRITICAL: Solid Red (#DC2626) with emergency pulse (animate-pulse strictly for emergencies)
- * - HOLIDAY: Government Emerald Green (#4B7F3A / #059669) (Gazetted holidays, vacations)
- * - INFO: Government Green (#4B7F3A) (Registration deadlines, examination schedules)
- * - EVENT: Government Green (#4B7F3A) (Official town events)
+ * Strictly uses the verified green governance palette (#38662D / #4B7F3A) and critical alert red (#B91C1C)
+ * with WCAG 2.2 AA contrast and non-truncated mobile readability.
  */
 export default function AnnouncementBar({
   initialAnnouncement = null,
@@ -44,43 +41,43 @@ export default function AnnouncementBar({
 
   const styles = {
     CRITICAL: {
-      backgroundColor: '#DC2626',
+      backgroundColor: '#B91C1C',
       textColor: '#FFFFFF',
-      tagBackground: 'rgba(0,0,0,0.25)',
+      tagBackground: 'rgba(0,0,0,0.28)',
       tagTextColor: '#FFFFFF',
-      actionTextColor: '#FCA5A5',
-      iconElement: <AlertCircle className="w-3.5 h-3.5" />,
-      tagLabel: 'EMERGENCY ALERT',
+      actionTextColor: '#FFFFFF',
+      iconElement: <AlertCircle className="w-3.5 h-3.5 shrink-0" />,
+      tagLabel: 'Urgent Alert',
       shouldPulse: true,
     },
     HOLIDAY: {
-      backgroundColor: '#4B7F3A', // Government Emerald Green per LANDING_PAGE.md & DESIGN.md
-      textColor: 'rgba(255,255,255,0.95)',
-      tagBackground: 'rgba(255,255,255,0.18)',
+      backgroundColor: '#38662D',
+      textColor: '#FFFFFF',
+      tagBackground: 'rgba(16, 38, 25, 0.35)',
       tagTextColor: '#FFFFFF',
-      actionTextColor: '#E3F0DC',
-      iconElement: <Calendar className="w-3.5 h-3.5" />,
-      tagLabel: 'OFFICIAL PUBLIC HOLIDAY',
+      actionTextColor: '#F2F8EF',
+      iconElement: <Calendar className="w-3.5 h-3.5 shrink-0" />,
+      tagLabel: 'Public Holiday',
       shouldPulse: false,
     },
     INFO: {
-      backgroundColor: '#4B7F3A', // Primary Government Green
-      textColor: 'rgba(255,255,255,0.95)',
-      tagBackground: 'rgba(255,255,255,0.18)',
+      backgroundColor: '#38662D',
+      textColor: '#FFFFFF',
+      tagBackground: 'rgba(16, 38, 25, 0.35)',
       tagTextColor: '#FFFFFF',
-      actionTextColor: '#E3F0DC',
-      iconElement: <Info className="w-3.5 h-3.5" />,
-      tagLabel: 'ACADEMIC ANNOUNCEMENT',
+      actionTextColor: '#F2F8EF',
+      iconElement: <Info className="w-3.5 h-3.5 shrink-0" />,
+      tagLabel: 'Announcement',
       shouldPulse: false,
     },
     EVENT: {
-      backgroundColor: '#4B7F3A', // Primary Government Green
-      textColor: 'rgba(255,255,255,0.95)',
-      tagBackground: 'rgba(255,255,255,0.18)',
+      backgroundColor: '#38662D',
+      textColor: '#FFFFFF',
+      tagBackground: 'rgba(16, 38, 25, 0.35)',
       tagTextColor: '#FFFFFF',
-      actionTextColor: '#E3F0DC',
-      iconElement: <Bell className="w-3.5 h-3.5" />,
-      tagLabel: 'OFFICIAL TOWN EVENT',
+      actionTextColor: '#F2F8EF',
+      iconElement: <Bell className="w-3.5 h-3.5 shrink-0" />,
+      tagLabel: 'Town Event',
       shouldPulse: false,
     },
   };
@@ -122,45 +119,37 @@ export default function AnnouncementBar({
         zIndex: 60,
       }}
     >
-      <div
-        className="section-container py-2.5 flex flex-wrap items-center justify-between gap-3"
-        style={{ fontSize: '0.6875rem' }}
-      >
-        <div className="flex items-center gap-2.5 flex-1 min-w-0">
-          {/* Tag badge */}
+      <div className="section-container py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 text-xs">
+        <div className="flex items-start sm:items-center gap-2 min-w-0 flex-1">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold tracking-widest uppercase whitespace-nowrap flex-shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase whitespace-nowrap shrink-0 mt-0.5 sm:mt-0 ${
               currentTheme.shouldPulse ? 'animate-pulse' : ''
             }`}
             style={{
               backgroundColor: currentTheme.tagBackground,
               color: currentTheme.tagTextColor,
-              fontSize: '0.6rem',
-              letterSpacing: '0.1em',
             }}
           >
             {currentTheme.iconElement}
             {currentTheme.tagLabel}
           </span>
 
-          {/* Message text */}
           <p
-            className="truncate font-medium"
+            className="font-medium text-xs leading-snug line-clamp-2 sm:truncate m-0"
             style={{ color: currentTheme.textColor }}
           >
             {displayMessage}
           </p>
         </div>
 
-        {/* Action Link */}
         {displayActionText && (
           <a
             href={displayActionLink}
-            className="inline-flex items-center gap-1 font-semibold whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-80"
-            style={{ color: currentTheme.actionTextColor, textDecoration: 'none' }}
+            className="inline-flex items-center gap-1 font-semibold text-xs whitespace-nowrap shrink-0 self-start sm:self-center py-0.5 underline-offset-4 hover:underline transition-opacity"
+            style={{ color: currentTheme.actionTextColor }}
           >
             <span>{displayActionText}</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           </a>
         )}
       </div>

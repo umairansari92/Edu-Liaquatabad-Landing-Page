@@ -59,13 +59,13 @@ const notices = [
 
 const dotColors = {
   green: '#4B7F3A',
-  amber: '#D97706',
+  amber: '#B45309',
 };
 
 const typeIcons = {
   CIRCULAR: FileText,
-  MEETING:  ClipboardCheck,
-  NOTICE:   Bell,
+  MEETING: ClipboardCheck,
+  NOTICE: Bell,
 };
 
 export default function PublicNotices() {
@@ -75,12 +75,12 @@ export default function PublicNotices() {
   return (
     <section
       id="notices"
-      className="py-16 px-4 sm:px-6 lg:px-8"
+      className="section-padding"
       style={{ backgroundColor: '#F2F8EF' }}
     >
       <div className="section-container">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <span className="section-label">
               <span
@@ -89,31 +89,21 @@ export default function PublicNotices() {
               />
               Official Communications
             </span>
-            <h2
-              className="text-2xl sm:text-3xl font-bold"
-              style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-            >
+            <h2 className="section-heading" style={{ fontFamily: 'var(--font-inter)' }}>
               Latest Notices &amp; Circulars
             </h2>
           </div>
-          <a
-            href={`${portalUrl}/login`}
-            className="btn-accent text-sm px-4 py-2.5 flex-shrink-0"
-          >
-            View All Notices in Portal
-            <ArrowRight className="w-3.5 h-3.5" />
+          <a href={`${portalUrl}/login`} className="btn-accent text-xs sm:text-sm shrink-0">
+            <span>View All Notices in Portal</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </a>
         </div>
 
-        {/* Notice List */}
+        {/* Notice Accordion List */}
         <div
-          className="rounded-2xl overflow-hidden"
+          className="rounded-2xl overflow-hidden bg-white shadow-sm"
           style={{
-            background: 'rgba(255,255,255,0.75)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-            border: '1px solid rgba(75,127,58,0.15)',
-            boxShadow: '0 8px 30px rgba(16,38,25,0.05)',
+            border: '1px solid rgba(75,127,58,0.16)',
           }}
         >
           {notices.map((noticeItem, noticeIndex) => {
@@ -126,68 +116,69 @@ export default function PublicNotices() {
               <div
                 key={noticeItem.id}
                 style={{
-                  borderBottom: isLast ? 'none' : '1px solid rgba(75,127,58,0.10)',
+                  borderBottom: isLast ? 'none' : '1px solid rgba(75,127,58,0.12)',
                 }}
               >
                 <button
                   type="button"
+                  aria-expanded={isExpanded}
                   onClick={() => setSelectedNotice(isExpanded ? null : noticeItem)}
-                  className="w-full text-left flex items-center gap-4 px-5 py-4 transition-all duration-200 group cursor-pointer"
-                  onMouseEnter={(mouseEvent) => {
-                    mouseEvent.currentTarget.style.backgroundColor = 'rgba(75,127,58,0.04)';
-                  }}
-                  onMouseLeave={(mouseEvent) => {
-                    mouseEvent.currentTarget.style.backgroundColor = 'transparent';
-                  }}
+                  className="w-full min-h-[64px] text-left flex items-center gap-3.5 sm:gap-4 px-4 sm:px-6 py-4 hover:bg-[#F8FAF7] transition-colors group cursor-pointer"
                 >
                   {/* Type Icon */}
                   <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: 'rgba(75,127,58,0.08)' }}
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: '#F2F8EF', border: '1px solid #C9DFBC' }}
                   >
-                    <Icon className="w-4 h-4" style={{ color: '#4B7F3A' }} />
+                    <Icon className="w-4 h-4" style={{ color: '#38662D' }} />
                   </div>
 
                   {/* Content */}
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-0.5">
-                      {/* Color dot indicator */}
+                    <div className="flex items-start sm:items-center gap-2 mb-0.5">
                       <span
-                        className="w-2 h-2 rounded-full flex-shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0 mt-1.5 sm:mt-0"
                         style={{ backgroundColor: dotColor }}
+                        aria-hidden="true"
                       />
                       <p
-                        className="font-semibold text-sm truncate"
+                        className="font-bold text-sm leading-snug line-clamp-2 sm:truncate m-0"
                         style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                       >
                         {noticeItem.title}
                       </p>
                     </div>
-                    <p className="text-xs" style={{ color: '#8094A8' }}>
+                    <p className="text-xs m-0" style={{ color: '#4E6275' }}>
                       {noticeItem.date} · {noticeItem.audience}
                     </p>
                   </div>
 
-                  {/* Arrow */}
+                  {/* Expand / Collapse Chevron */}
                   <ArrowRight
-                    className={`w-4 h-4 flex-shrink-0 transition-transform ${isExpanded ? 'rotate-90' : 'group-hover:translate-x-1'}`}
-                    style={{ color: '#4B7F3A', opacity: 0.7 }}
+                    className={`w-4 h-4 shrink-0 transition-transform ${
+                      isExpanded ? 'rotate-90' : 'group-hover:translate-x-1'
+                    }`}
+                    style={{ color: '#38662D' }}
                   />
                 </button>
 
                 {isExpanded && (
                   <div
-                    className="px-5 pb-4 pt-1 flex items-start justify-between gap-4 text-xs"
-                    style={{ color: '#526477', backgroundColor: 'rgba(242,248,239,0.55)' }}
+                    className="px-4 sm:px-6 pb-4 pt-3 flex items-start justify-between gap-4 text-xs sm:text-sm"
+                    style={{
+                      color: '#334155',
+                      backgroundColor: '#F8FAF7',
+                      borderTop: '1px solid rgba(75,127,58,0.10)',
+                    }}
                   >
-                    <p className="leading-relaxed">{noticeItem.summary}</p>
+                    <p className="leading-relaxed m-0 max-w-3xl">{noticeItem.summary}</p>
                     <button
                       type="button"
                       onClick={() => setSelectedNotice(null)}
                       aria-label="Close notice details"
-                      className="p-1 rounded-md hover:bg-white text-slate-500 cursor-pointer shrink-0"
+                      className="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-white border border-[#4B7F3A]/15 text-[#445668] cursor-pointer shrink-0"
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <X className="w-4 h-4" />
                     </button>
                   </div>
                 )}

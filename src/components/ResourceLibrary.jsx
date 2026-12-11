@@ -1,52 +1,50 @@
 'use client';
 
 import React from 'react';
-import { BookOpen, FileText, GraduationCap, Download, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { BookOpen, FileText, GraduationCap, ArrowRight } from 'lucide-react';
 
 const resourceCategories = [
   {
     icon: BookOpen,
     title: 'Textbooks',
     count: '120+ Books',
-    description: 'Official Sindh Textboard PDFs',
+    description: 'Official Sindh Textbook Board PDFs',
     href: '/ebooks',
-    accent: 'green',
   },
   {
     icon: FileText,
     title: 'Circulars & Orders',
     count: '85+ Documents',
     description: 'Government official notices',
-    href: '#circulars',
-    accent: 'green',
+    href: '#notices',
   },
   {
     icon: GraduationCap,
     title: 'Syllabus & Curriculum',
     count: 'All Classes',
-    description: 'Class 1 to 10 frameworks',
-    href: '#syllabus',
-    accent: 'green',
+    description: 'Class 1 to 12 curriculum resources',
+    href: '/ebooks',
   },
 ];
 
 const featuredBooks = [
-  { title: 'Mathematics Class 9', subject: 'Mathematics', class: 'Class 9', size: '8.2 MB' },
-  { title: 'English Grammar Class 7', subject: 'English', class: 'Class 7', size: '5.4 MB' },
-  { title: 'Urdu Qaida Class 1', subject: 'Urdu', class: 'Class 1', size: '3.1 MB' },
-  { title: 'Science Class 8', subject: 'Science', class: 'Class 8', size: '9.7 MB' },
+  { title: 'Mathematics Class 9', subject: 'Mathematics', className: 'Class 9', size: '26.3 MB' },
+  { title: 'Computer Education Class 8', subject: 'Computer Science', className: 'Class 8', size: '24.1 MB' },
+  { title: 'Urdu Reader Class 1', subject: 'Urdu', className: 'Class 1', size: '16.5 MB' },
+  { title: 'Chemistry Class 10', subject: 'Chemistry', className: 'Class 10', size: '31.2 MB' },
 ];
 
 export default function ResourceLibrary() {
   return (
     <section
       id="resources"
-      className="py-16 px-4 sm:px-6 lg:px-8"
+      className="section-padding"
       style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="section-container">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span className="section-label">
               <span
@@ -55,73 +53,49 @@ export default function ResourceLibrary() {
               />
               Public Resource Library
             </span>
-            <h2
-              className="text-2xl sm:text-3xl font-bold"
-              style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-            >
+            <h2 className="section-heading" style={{ fontFamily: 'var(--font-inter)' }}>
               Sindh Education Resource Hub
             </h2>
-            <p className="mt-1.5 text-sm" style={{ color: '#526477' }}>
-              Free digital textbooks, syllabi & official documents for all students
+            <p className="mt-2 text-sm sm:text-base m-0" style={{ color: '#445668' }}>
+              Free digital textbooks, syllabi &amp; official documents for all students
             </p>
           </div>
-          <a
-            href="/ebooks"
-            className="btn-primary text-sm px-5 py-2.5 flex-shrink-0"
-          >
-            Browse Full Library
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          <Link href="/ebooks" className="btn-primary text-xs sm:text-sm shrink-0 self-start sm:self-auto">
+            <span>Browse Full Library</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </Link>
         </div>
 
         {/* Resource Category Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
           {resourceCategories.map((categoryItem) => {
             const Icon = categoryItem.icon;
-            const iconColor = '#4B7F3A';
-            const iconBg = 'rgba(75,127,58,0.08)';
-            const hoverBorder = 'rgba(75,127,58,0.30)';
-            const countColor = '#4B7F3A';
 
             return (
               <a
                 key={categoryItem.title}
                 href={categoryItem.href}
-                className="glass-card p-6 flex flex-col gap-3 transition-all duration-250 no-underline"
-                style={{ textDecoration: 'none' }}
-                onMouseEnter={(mouseEvent) => {
-                  mouseEvent.currentTarget.style.borderColor = hoverBorder;
-                  mouseEvent.currentTarget.style.transform = 'translateY(-3px)';
-                  mouseEvent.currentTarget.style.boxShadow = '0 12px 40px rgba(16,38,25,0.08)';
-                }}
-                onMouseLeave={(mouseEvent) => {
-                  mouseEvent.currentTarget.style.borderColor = 'rgba(75,127,58,0.12)';
-                  mouseEvent.currentTarget.style.transform = 'translateY(0)';
-                  mouseEvent.currentTarget.style.boxShadow = '0 8px 30px rgba(16,38,25,0.05)';
-                }}
+                className="glass-card glass-card-interactive p-5 sm:p-6 flex flex-col gap-3 no-underline group"
               >
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: iconBg }}
+                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#E3F0DC]"
+                  style={{ backgroundColor: 'rgba(75,127,58,0.10)' }}
                 >
-                  <Icon className="w-6 h-6" style={{ color: iconColor }} />
+                  <Icon className="w-5 h-5" style={{ color: '#38662D' }} />
                 </div>
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3
-                      className="font-semibold text-sm"
+                      className="font-bold text-sm sm:text-base group-hover:text-[#38662D] transition-colors m-0"
                       style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                     >
                       {categoryItem.title}
                     </h3>
-                    <span
-                      className="text-xs font-semibold"
-                      style={{ color: countColor }}
-                    >
+                    <span className="text-xs font-bold" style={{ color: '#38662D' }}>
                       {categoryItem.count}
                     </span>
                   </div>
-                  <p className="text-xs mt-1" style={{ color: '#8094A8' }}>
+                  <p className="text-xs mt-1 m-0" style={{ color: '#4E6275' }}>
                     {categoryItem.description}
                   </p>
                 </div>
@@ -132,20 +106,14 @@ export default function ResourceLibrary() {
 
         {/* Featured Books Rows */}
         <div>
-          <h3
-            className="text-sm font-semibold mb-4"
-            style={{ color: '#526477' }}
-          >
-            Recently Added
+          <h3 className="text-sm font-bold mb-3.5" style={{ color: '#445668' }}>
+            Popular Textbooks
           </h3>
           <div
-            className="rounded-2xl overflow-hidden"
+            className="rounded-2xl overflow-hidden bg-white"
             style={{
-              background: 'rgba(255,255,255,0.60)',
-              backdropFilter: 'blur(18px)',
-              WebkitBackdropFilter: 'blur(18px)',
-              border: '1px solid rgba(75,127,58,0.15)',
-              boxShadow: '0 8px 30px rgba(16,38,25,0.05)',
+              border: '1px solid rgba(75,127,58,0.16)',
+              boxShadow: '0 8px 28px rgba(16,38,25,0.05)',
             }}
           >
             {featuredBooks.map((featuredBook, bookIndex) => {
@@ -153,56 +121,44 @@ export default function ResourceLibrary() {
               return (
                 <div
                   key={featuredBook.title}
-                  className="flex items-center gap-4 px-5 py-3.5 transition-all duration-200"
+                  className="flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 hover:bg-[#F8FAF7] transition-colors"
                   style={{
-                    borderBottom: isLast ? 'none' : '1px solid rgba(75,127,58,0.10)',
-                  }}
-                  onMouseEnter={(mouseEvent) => {
-                    mouseEvent.currentTarget.style.backgroundColor = 'rgba(75,127,58,0.04)';
-                  }}
-                  onMouseLeave={(mouseEvent) => {
-                    mouseEvent.currentTarget.style.backgroundColor = 'transparent';
+                    borderBottom: isLast ? 'none' : '1px solid rgba(75,127,58,0.12)',
                   }}
                 >
-                  {/* Book icon */}
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: 'rgba(75,127,58,0.08)' }}
-                  >
-                    <BookOpen className="w-4 h-4" style={{ color: '#4B7F3A' }} />
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-1 min-w-0">
-                    <p
-                      className="font-semibold text-sm"
-                      style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                    <div
+                      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: '#F2F8EF', border: '1px solid #C9DFBC' }}
                     >
-                      {featuredBook.title}
-                    </p>
-                    <p className="text-xs mt-0.5" style={{ color: '#8094A8' }}>
-                      {featuredBook.class} · {featuredBook.size}
-                    </p>
+                      <BookOpen className="w-4 h-4" style={{ color: '#38662D' }} />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p
+                        className="font-bold text-sm truncate m-0"
+                        style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
+                      >
+                        {featuredBook.title}
+                      </p>
+                      <p className="text-xs m-0 mt-0.5" style={{ color: '#4E6275' }}>
+                        {featuredBook.className} · {featuredBook.size}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Download Button */}
-                  <button
-                    className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                  <Link
+                    href="/ebooks"
+                    className="shrink-0 inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors hover:bg-[#E3F0DC] no-underline"
                     style={{
-                      color: '#38662D',
+                      color: '#1B3E20',
                       backgroundColor: '#F2F8EF',
-                      border: '1px solid rgba(75,127,58,0.25)',
-                    }}
-                    onMouseEnter={(mouseEvent) => {
-                      mouseEvent.currentTarget.style.backgroundColor = '#E3F0DC';
-                    }}
-                    onMouseLeave={(mouseEvent) => {
-                      mouseEvent.currentTarget.style.backgroundColor = '#F2F8EF';
+                      border: '1px solid #C9DFBC',
                     }}
                   >
-                    <Download className="w-3 h-3" />
-                    Download
-                  </button>
+                    <span>Open Library</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               );
             })}

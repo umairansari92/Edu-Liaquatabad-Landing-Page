@@ -58,7 +58,7 @@ export const dynamicSchoolsData = [
     totalTeachers: 32,
     classroomsCount: 26,
     shift: 'Morning (07:30 AM – 01:00 PM)',
-    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&auto=format&fit=crop&q=80',
     about: 'Govt. Girls Secondary School Sharifabad is a model government school for girls in Liaquatabad Town. It has achieved consistent 90%+ A-Grade passing rates in SSC Board Examinations with fully equipped modern STEM laboratories, active debate societies, a dedicated auditorium, and safe environment.',
     facilities: {
       playground: true,
@@ -166,7 +166,7 @@ export const dynamicSchoolsData = [
     totalTeachers: 16,
     classroomsCount: 12,
     shift: 'Morning (07:30 AM – 12:30 PM)',
-    image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=800&auto=format&fit=crop&q=80',
     about: 'Serving the vibrant community of Bandhani Colony, this primary girls school provides free early childhood care and primary education with child-friendly interactive learning kits, activity rooms, and nutritional awareness programs.',
     facilities: {
       playground: true,

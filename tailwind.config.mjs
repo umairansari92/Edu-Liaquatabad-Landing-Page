@@ -9,17 +9,18 @@ export default {
     extend: {
       colors: {
         dmc: {
-          navy: '#0B132B',
-          deep: '#060B18',
-          card: '#0F1A36',
-          emerald: '#059669',
-          accent: '#10B981',
-          gold: '#F59E0B',
+          primary: '#4B7F3A',
+          secondary: '#38662D',
+          deep: '#1B3E20',
+          forest: '#102619',
+          surface: '#F2F8EF',
+          tint: '#C9DFBC',
+          gold: '#D97706',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'Inter', 'sans-serif'],
+        sans: ['var(--font-inter-next)', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['var(--font-inter-next)', 'Inter', 'system-ui', 'sans-serif'],
       },
     },
   },

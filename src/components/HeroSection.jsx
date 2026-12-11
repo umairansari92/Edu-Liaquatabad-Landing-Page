@@ -10,6 +10,7 @@ import {
   Award,
   BookOpen,
 } from 'lucide-react';
+import OfficialLogo from './OfficialLogo.jsx';
 import { PORTAL_URL } from '../lib/siteConfig.js';
 
 export default function HeroSection({ initialMetrics = null }) {
@@ -89,7 +90,7 @@ export default function HeroSection({ initialMetrics = null }) {
       sub: 'Primary & Secondary',
       icon: School,
       color: '#4B7F3A',
-      bgColor: 'rgba(75,127,58,0.08)',
+      bgColor: 'rgba(75,127,58,0.10)',
     },
     {
       value: metrics.enrolledStudents,
@@ -97,7 +98,7 @@ export default function HeroSection({ initialMetrics = null }) {
       sub: 'Dual GR & Global IDs',
       icon: GraduationCap,
       color: '#38662D',
-      bgColor: 'rgba(56,102,45,0.08)',
+      bgColor: 'rgba(56,102,45,0.10)',
     },
     {
       value: metrics.totalTeachers,
@@ -105,92 +106,96 @@ export default function HeroSection({ initialMetrics = null }) {
       sub: 'Qualified Faculty',
       icon: Users,
       color: '#4B7F3A',
-      bgColor: 'rgba(75,127,58,0.08)',
+      bgColor: 'rgba(75,127,58,0.10)',
     },
     {
       value: metrics.passedOutGraduates || '50,000+',
       label: 'Passed Out Alumni',
       sub: 'Matric & Higher Sec',
       icon: Award,
-      color: '#4B7F3A',
-      bgColor: 'rgba(0,106,199,0.06)',
+      color: '#38662D',
+      bgColor: 'rgba(75,127,58,0.10)',
     },
     {
       value: metrics.digitalAttendanceRate || '96.4%',
       label: 'Digital Attendance',
-      sub: 'Zero Ghost Policy',
+      sub: 'Daily Campus Tracking',
       icon: ShieldCheck,
-      color: '#294D22',
-      bgColor: 'rgba(41,77,34,0.08)',
+      color: '#1B3E20',
+      bgColor: 'rgba(27,62,32,0.10)',
     },
   ];
 
   return (
     <section
-      className="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8"
-      style={{ backgroundColor: '#F2F8EF', overflow: 'hidden' }}
+      className="relative py-12 sm:py-16 lg:py-20 overflow-hidden"
+      style={{ backgroundColor: '#F2F8EF' }}
     >
-      {/* Ambient Background Glows — subtle, not neon */}
+      {/* Subtle Ambient Background Glows */}
       <div
+        aria-hidden="true"
         className="absolute pointer-events-none"
         style={{
           top: '-80px',
           left: '-80px',
-          width: '480px',
-          height: '480px',
+          width: '420px',
+          height: '420px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(75,127,58,0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(75,127,58,0.09) 0%, transparent 70%)',
         }}
       />
       <div
+        aria-hidden="true"
         className="absolute pointer-events-none"
         style={{
           bottom: '-60px',
           right: '-60px',
-          width: '360px',
-          height: '360px',
+          width: '340px',
+          height: '340px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(75,127,58,0.05) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(75,127,58,0.06) 0%, transparent 70%)',
         }}
       />
 
       <div className="section-container relative z-10 text-center">
-        {/* Official Government Badge — NO animate-pulse */}
+        {/* Institutional Eyebrow with Authentic Emblem */}
         <div
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-6 max-w-full"
           style={{
-            background: 'rgba(75,127,58,0.08)',
-            border: '1px solid rgba(75,127,58,0.22)',
-            color: '#38662D',
-            fontSize: '0.6875rem',
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
+            background: 'rgba(255,255,255,0.75)',
+            border: '1px solid rgba(75,127,58,0.24)',
+            color: '#1B3E20',
           }}
         >
-          <ShieldCheck className="w-3.5 h-3.5" />
-          Official Government Education Platform • Session 2026–27
+          <OfficialLogo
+            variant="custom"
+            useTransparent={true}
+            className="w-5 h-5 shrink-0"
+            alt="TMC Liaquatabad Emblem"
+          />
+          <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase truncate">
+            Official Government Education Platform • Session 2026–27
+          </span>
         </div>
 
-        {/* Hero Headline */}
+        {/* Hero Headline with Fluid Typography */}
         <h1
-          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto"
+          className="font-extrabold tracking-tight max-w-4xl mx-auto text-[clamp(1.85rem,4.4vw,3.5rem)] leading-[1.14]"
           style={{
             color: '#102033',
-            lineHeight: 1.1,
             fontFamily: 'var(--font-inter)',
           }}
         >
           Education for Every Child.{' '}
-          <span style={{ color: '#4B7F3A' }}>
+          <span className="block sm:inline" style={{ color: '#38662D' }}>
             A Stronger Future for Liaquatabad.
           </span>
         </h1>
 
         {/* Sub-headline */}
         <p
-          className="mt-6 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
-          style={{ color: '#526477', fontFamily: 'var(--font-inter)' }}
+          className="mt-5 text-[clamp(0.95rem,1.4vw,1.125rem)] max-w-2xl mx-auto leading-relaxed"
+          style={{ color: '#445668', fontFamily: 'var(--font-inter)' }}
         >
           The official digital gateway connecting 45+ public schools, dedicated faculty,
           students, parents, and supervisory leadership under Town Municipal
@@ -198,68 +203,73 @@ export default function HeroSection({ initialMetrics = null }) {
         </p>
 
         {/* Call to Actions */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-md sm:max-w-none mx-auto">
           <a
             href={`${portalUrl}/login`}
-            className="btn-primary w-full sm:w-auto px-8 py-3.5 text-sm group"
+            className="btn-primary w-full sm:w-auto px-7 py-3.5 text-sm group"
           >
             <span>Access Education Portal</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
           </a>
 
           <a
             href="#schools"
-            className="btn-secondary w-full sm:w-auto px-7 py-3.5 text-sm"
+            className="btn-secondary w-full sm:w-auto px-6 py-3.5 text-sm"
           >
-            <School className="w-4 h-4" />
+            <School className="w-4 h-4 shrink-0" />
             <span>Explore Town Schools</span>
           </a>
 
           <a
             href="#resources"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
-            style={{ color: '#526477' }}
-            onMouseEnter={(mouseEvent) => { mouseEvent.currentTarget.style.color = '#38662D'; }}
-            onMouseLeave={(mouseEvent) => { mouseEvent.currentTarget.style.color = '#526477'; }}
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 text-[#1B3E20] hover:bg-[#E3F0DC]/70 transition-colors"
           >
-            <BookOpen className="w-4 h-4" />
+            <BookOpen className="w-4 h-4 shrink-0" />
             <span>Free Sindh Textbooks</span>
           </a>
         </div>
 
-        {/* Stats Grid */}
+        {/* Responsive Balanced Stats Grid (1 col on <=374px, 2+2+1 on mobile, 3+2 on tablet, 5 on desktop) */}
         <div
-          className="mt-16 pt-10 grid grid-cols-2 md:grid-cols-5 gap-3"
-          style={{ borderTop: '1px solid rgba(75,127,58,0.14)' }}
+          className="mt-12 sm:mt-14 pt-8 sm:pt-10 grid grid-cols-1 min-[375px]:grid-cols-2 md:grid-cols-6 lg:grid-cols-5 gap-3 sm:gap-4"
+          style={{ borderTop: '1px solid rgba(75,127,58,0.16)' }}
         >
-          {statCards.map((statCard) => {
+          {statCards.map((statCard, statIndex) => {
             const Icon = statCard.icon;
+            let spanClass = 'md:col-span-2 lg:col-span-1';
+            if (statIndex === 3) {
+              spanClass = 'md:col-span-3 lg:col-span-1';
+            } else if (statIndex === 4) {
+              spanClass = 'min-[375px]:col-span-2 md:col-span-3 lg:col-span-1';
+            }
+
             return (
               <div
                 key={statCard.label}
-                className="glass-card p-4 text-left transition-all duration-250"
-                style={{ borderRadius: '14px' }}
+                className={`glass-card glass-card-interactive p-4 sm:p-5 text-left min-w-0 flex flex-col justify-between ${spanClass}`}
               >
-                <div className="flex items-start justify-between mb-2">
+                <div className="flex items-start justify-between gap-2 mb-2.5 min-w-0">
                   <span
-                    className="text-2xl sm:text-3xl font-extrabold"
-                    style={{ color: statCard.color, fontFamily: 'var(--font-inter)', lineHeight: 1 }}
+                    className="font-extrabold tracking-tight tabular-nums leading-none text-[clamp(1.3rem,2.5vw,1.75rem)] min-w-0"
+                    style={{ color: statCard.color, fontFamily: 'var(--font-inter)' }}
                   >
                     {statCard.value}
                   </span>
                   <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0"
                     style={{ backgroundColor: statCard.bgColor }}
                   >
-                    <Icon className="w-4 h-4" style={{ color: statCard.color }} />
+                    <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" style={{ color: statCard.color }} />
                   </div>
                 </div>
-                <p className="text-xs font-semibold" style={{ color: '#102033' }}>
-                  {statCard.label}
-                </p>
-                <p className="text-[10px] mt-0.5" style={{ color: '#8094A8' }}>
-                  {statCard.sub}
-                </p>
+                <div>
+                  <p className="text-xs sm:text-sm font-bold leading-snug m-0" style={{ color: '#102033' }}>
+                    {statCard.label}
+                  </p>
+                  <p className="text-[11px] sm:text-xs mt-0.5 leading-snug m-0" style={{ color: '#4E6275' }}>
+                    {statCard.sub}
+                  </p>
+                </div>
               </div>
             );
           })}
