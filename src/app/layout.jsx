@@ -5,19 +5,30 @@ import CivicFooter from '../components/CivicFooter.jsx';
 import { fetchTownStats } from '../lib/fetchTownStats.js';
 import { SITE_URL } from '../lib/siteConfig.js';
 
+export const viewport = {
+  themeColor: '#29572D',
+};
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
-    template: '%s | TMC Liaquatabad Education',
+    default: 'Edu Liaquatabad — Town Municipal Corporation (TMC) • Education Department',
+    template: '%s | Edu Liaquatabad — TMC Education',
   },
   description:
-    'Official digital government education gateway for Town Municipal Corporation (TMC) and Education Department Liaquatabad Town. Verified school directory, free Sindh textbooks, public circulars, supervisory team, and single-sign-on portal.',
+    'Official digital government education gateway for Town Municipal Corporation (TMC) Liaquatabad Town. Verified school directory, free Sindh textbooks, official circulars, and portal access.',
   icons: {
-    icon: '/brand/official_logo_transparent.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
     shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
+  manifest: '/manifest.webmanifest',
   keywords: [
     'Liaquatabad Town',
     'TMC Karachi Education',
@@ -46,25 +57,26 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url: SITE_URL,
-    siteName: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
-    title: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
+    url: `${SITE_URL}/`,
+    siteName: 'Edu Liaquatabad — TMC Education Department',
+    title: 'Edu Liaquatabad — Public Education Gateway (TMC Liaquatabad)',
     description:
-      'Official public education portal providing centralized management for government schools, verified student results, faculty deployments, and digital circulars in Liaquatabad Town.',
+      'Official public education portal for 45+ government schools in Liaquatabad Town: verified school directory, public circulars, Sindh textbooks, and digital portal access.',
     images: [
       {
-        url: '/og-liaquatabad-dmc.jpg',
+        url: `${SITE_URL}/og-liaquatabad-dmc.jpg`,
         width: 1200,
         height: 630,
-        alt: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
+        alt: 'Edu Liaquatabad — Town Municipal Corporation (TMC) Education Department Public Gateway',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
-    description: 'Empowering government schools with digital governance, verified results, and public transparency.',
-    images: ['/og-liaquatabad-dmc.jpg'],
+    title: 'Edu Liaquatabad — Public Education Gateway (TMC Liaquatabad)',
+    description:
+      'Official public education gateway for government schools in Liaquatabad Town: school directory, official circulars, and free Sindh textbooks.',
+    images: [`${SITE_URL}/og-liaquatabad-dmc.jpg`],
   },
 };
 
