@@ -10,15 +10,21 @@ const nextConfig = {
     ],
   },
   async rewrites() {
-    const backendServerUrl =
+    const rawBackendUrl = (
       process.env.BACKEND_INTERNAL_URL ||
       process.env.NEXT_PUBLIC_API_URL ||
-      'http://localhost:5000';
+      (process.env.NODE_ENV === 'production'
+        ? 'https://edu-liaquatabad-server.vercel.app'
+        : 'http://localhost:5000')
+    )
+      .trim()
+      .replace(/\/+$/, '')
+      .replace(/\/api(?:\/v1)?$/i, '');
 
     return [
       {
         source: '/api/:path*',
-        destination: `${backendServerUrl}/api/:path*`,
+        destination: `${rawBackendUrl}/api/:path*`,
       },
     ];
   },

@@ -10,6 +10,7 @@ import PublicNotices from '../components/PublicNotices.jsx';
 import ResourceLibrary from '../components/ResourceLibrary.jsx';
 import CampusLifeGallery from '../components/CampusLifeGallery.jsx';
 import { fetchTownStats } from '../lib/fetchTownStats.js';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 import {
   ShieldCheck,
   School,
@@ -18,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default async function HomePage() {
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
   const townStats = await fetchTownStats();
 
   const enrolledStudentsFormatted =
@@ -220,7 +221,7 @@ export default async function HomePage() {
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a
-                  href={`${portalUrl}/register/student`}
+                  href={`${portalUrl}/register-student`}
                   className="btn-secondary px-7 py-3.5 text-sm w-full sm:w-auto justify-center"
                 >
                   <span>Student Admission Verification</span>

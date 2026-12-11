@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { PORTAL_URL } from '../../lib/siteConfig.js';
 import {
   Shield,
   Layers,
@@ -145,7 +146,7 @@ export default function DocumentationPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
 
   // Navigation Items Catalog (44 Authoritative Domain Sections)
   const navGroups = [

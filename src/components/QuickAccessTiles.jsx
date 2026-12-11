@@ -11,6 +11,7 @@ import {
   ClipboardList,
   LogIn,
 } from 'lucide-react';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 
 const tiles = [
   {
@@ -66,9 +67,7 @@ const tiles = [
     icon: LogIn,
     title: 'Teacher & Staff Login',
     description: 'Faculty sign-in portal',
-    href: process.env.NEXT_PUBLIC_APP_PORTAL_URL
-      ? `${process.env.NEXT_PUBLIC_APP_PORTAL_URL}/login`
-      : 'http://localhost:5173/login',
+    href: `${PORTAL_URL}/login`,
     accent: 'green',
   },
 ];

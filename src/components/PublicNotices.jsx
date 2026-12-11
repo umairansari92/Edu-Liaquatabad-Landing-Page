@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Bell, FileText, ClipboardCheck, ArrowRight, X } from 'lucide-react';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 
 const notices = [
   {
@@ -68,7 +69,7 @@ const typeIcons = {
 };
 
 export default function PublicNotices() {
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
   const [selectedNotice, setSelectedNotice] = useState(null);
 
   return (

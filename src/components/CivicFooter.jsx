@@ -3,9 +3,10 @@
 import React from 'react';
 import { ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
 import OfficialLogo from './OfficialLogo';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 
 export default function CivicFooter() {
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
 
   const quickLinks = [
     { label: 'School Directory', href: '/#schools' },
@@ -18,9 +19,9 @@ export default function CivicFooter() {
 
   const portalLinks = [
     { label: 'Staff & Teacher Login', href: `${portalUrl}/login` },
-    { label: 'Student Self-Registration', href: `${portalUrl}/register/student` },
-    { label: 'Teacher Registration', href: `${portalUrl}/register/teacher` },
-    { label: 'Report Card Access', href: `${portalUrl}/results` },
+    { label: 'Student Self-Registration', href: `${portalUrl}/register-student` },
+    { label: 'Teacher Registration', href: `${portalUrl}/register-teacher` },
+    { label: 'Report Card Access', href: `${portalUrl}/exams` },
   ];
 
   return (
@@ -51,7 +52,7 @@ export default function CivicFooter() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href={`${portalUrl}/register/student`}
+              href={`${portalUrl}/register-student`}
               className="btn-secondary px-5 py-3 text-sm"
               style={{
                 background: 'rgba(255,255,255,0.06)',

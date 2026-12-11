@@ -10,9 +10,10 @@ import {
   Award,
   BookOpen,
 } from 'lucide-react';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 
 export default function HeroSection({ initialMetrics = null }) {
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
 
   const [metrics, setMetrics] = useState({
     totalSchools: initialMetrics?.totalSchools

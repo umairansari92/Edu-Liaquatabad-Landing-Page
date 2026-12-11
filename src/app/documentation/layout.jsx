@@ -1,6 +1,6 @@
 import React from 'react';
+import { SITE_URL } from '../../lib/siteConfig.js';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://liaquatabad-schools.gov.pk';
 const DOC_URL = `${SITE_URL}/documentation`;
 
 export const metadata = {

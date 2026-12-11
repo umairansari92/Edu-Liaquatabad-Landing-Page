@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Search, ChevronDown } from 'lucide-react';
 import OfficialLogo from './OfficialLogo';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -16,7 +17,7 @@ const navLinks = [
 ];
 
 export default function CivicNavbar() {
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 

@@ -28,9 +28,10 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import { dynamicSchoolsData } from '../data/dynamicSchools.js';
+import { PORTAL_URL } from '../lib/siteConfig.js';
 
 export default function SchoolFinder() {
-  const portalUrl = process.env.NEXT_PUBLIC_APP_PORTAL_URL || 'http://localhost:5173';
+  const portalUrl = PORTAL_URL;
 
   const [query, setQuery] = useState('');
   const [selectedArea, setSelectedArea] = useState('ALL');

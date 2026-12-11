@@ -3,9 +3,10 @@ import AnnouncementBar from '../components/AnnouncementBar.jsx';
 import CivicNavbar from '../components/CivicNavbar.jsx';
 import CivicFooter from '../components/CivicFooter.jsx';
 import { fetchTownStats } from '../lib/fetchTownStats.js';
+import { SITE_URL } from '../lib/siteConfig.js';
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://liaquatabad-schools.gov.pk'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
     template: '%s | TMC Liaquatabad Education',
@@ -45,7 +46,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url: 'https://liaquatabad-schools.gov.pk',
+    url: SITE_URL,
     siteName: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
     title: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
     description:
@@ -72,8 +73,8 @@ const jsonLd = {
   '@type': 'GovernmentOrganization',
   name: 'Town Municipal Corporation (TMC) • Education Department Liaquatabad Town',
   alternateName: 'Education Department TMC Liaquatabad',
-  url: 'https://liaquatabad-schools.gov.pk',
-  logo: 'https://liaquatabad-schools.gov.pk/brand/official_logo.png',
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/official_logo.png`,
   department: {
     '@type': 'EducationalOrganization',
     name: 'Education Department Liaquatabad Town',

@@ -1,3 +1,5 @@
+import { BACKEND_URL } from './siteConfig.js';
+
 /**
  * Authoritative Server-Side Data Fetcher for Next.js App Router (ISR)
  * In accordance with docs/LANDING_PAGE.md and docs/PROJECT_CONSTITUTION.md
@@ -15,10 +17,7 @@ const BASELINE_METRICS = {
 };
 
 export async function fetchTownStats() {
-  const backendServerUrl =
-    process.env.BACKEND_INTERNAL_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    'http://localhost:5000';
+  const backendServerUrl = BACKEND_URL;
 
   try {
     const statsResponse = await fetch(`${backendServerUrl}/api/v1/public/town-stats`, {
