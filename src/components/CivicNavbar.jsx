@@ -7,12 +7,12 @@ import { PORTAL_URL } from '../lib/siteConfig.js';
 
 const navLinks = [
   { label: 'Home', href: '/' },
+  { label: 'Notices', href: '/#notice-board' },
+  { label: 'Services', href: '/#quick-access' },
   { label: 'About', href: '/#about' },
   { label: 'Schools', href: '/#schools' },
-  { label: 'Programs', href: '/#programs' },
   { label: 'E-Books', href: '/ebooks' },
   { label: 'Docs', href: '/documentation' },
-  { label: 'Notices', href: '/#notices' },
   { label: 'Contact', href: '/#contact' },
 ];
 

@@ -1,136 +1,136 @@
 'use client';
 
 import React from 'react';
-import { Award, Calendar, MapPin, Users, Sparkles, ArrowRight } from 'lucide-react';
-import { dynamicProgramsData } from '../data/dynamicPrograms.js';
-import SafeImage from './SafeImage.jsx';
+import { Sparkles, Microscope, BookOpenCheck, Trophy, ArrowRight, Bell } from 'lucide-react';
+
+const departmentalPillars = [
+  {
+    id: 'stem',
+    icon: Microscope,
+    tag: 'STEM & Inquiry',
+    title: 'Science & Digital Skills Initiatives',
+    summary:
+      'Schools coordinate practical classroom science demonstrations, foundational computing exposure, and analytical problem-solving across secondary and elementary grades.',
+    scopeNote: 'Primary, Elementary & Secondary Campuses',
+  },
+  {
+    id: 'literacy',
+    icon: BookOpenCheck,
+    tag: 'Oratory & Literacy',
+    title: 'Urdu, English & Sindhi Reading Programs',
+    summary:
+      'Multilingual reading corners, handwriting drives, and classroom debates strengthen comprehension and communication across all three Sindh instruction mediums.',
+    scopeNote: 'All Class Levels (ECCE – Class XII)',
+  },
+  {
+    id: 'sports',
+    icon: Trophy,
+    tag: 'Athletics & Wellness',
+    title: 'Physical Education & Healthy Campuses',
+    summary:
+      'Guided morning assemblies, physical fitness activities, and school health awareness support holistic student well-being throughout the academic session.',
+    scopeNote: 'Scheduled by Individual Campuses',
+  },
+];
 
 export default function EducationalPrograms() {
   return (
     <section
       id="programs"
       className="section-padding"
-      style={{ backgroundColor: '#F8FAF7' }}
+      style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="section-container">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="section-label justify-center">
             <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-            Town-Wide Co-Curricular & Academic Galas
+            Academic &amp; Co-Curricular Focus
           </span>
           <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-            Educational Programs & Competitions
+            Educational Programs &amp; Student Development
           </h2>
-          <p className="text-sm sm:text-base mt-2.5 leading-relaxed" style={{ color: '#445668' }}>
-            Fostering scientific innovation, public speaking, athletic excellence, and
-            reading culture across all government schools in Liaquatabad Town.
+          <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
+            Core learning and co-curricular focus areas supported across municipal
+            government schools in Liaquatabad Town.
           </p>
         </div>
 
-        {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {dynamicProgramsData.map((programItem) => (
-            <article
-              key={programItem.id}
-              className="glass-card glass-card-interactive overflow-hidden flex flex-col justify-between group"
-              style={{
-                borderRadius: '22px',
-                backgroundColor: '#FFFFFF',
-              }}
-            >
-              <div>
-                {/* Responsive 16:10 Cover Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2F8EF]">
-                  <SafeImage
-                    src={programItem.image}
-                    alt={programItem.title}
-                    fallbackTitle={programItem.title}
-                    sizes="(max-width: 767px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/10 to-transparent pointer-events-none"
-                  />
-                  <div className="absolute top-3 left-3 right-3 flex flex-wrap gap-2">
-                    <span
-                      className="px-3 py-1 rounded-full text-[11px] font-bold text-white shadow-sm"
-                      style={{ backgroundColor: '#38662D' }}
+        {/* Departmental Program Pillars (Editorial — Zero Fabricated Dates or Stock Photos) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          {departmentalPillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <article
+                key={pillar.id}
+                className="glass-card glass-card-interactive p-6 flex flex-col justify-between bg-[#F8FAF7]"
+                style={{ borderRadius: '20px' }}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: '#E3F0DC', border: '1px solid #C9DFBC' }}
                     >
-                      {programItem.badge}
-                    </span>
-                    <span className="px-3 py-1 rounded-full text-[11px] font-semibold text-[#102033] bg-white/95 border border-slate-200/80 shadow-xs">
-                      {programItem.category}
+                      <Icon className="w-5 h-5" style={{ color: '#38662D' }} />
+                    </div>
+                    <span
+                      className="px-3 py-1 rounded-full text-[11px] font-bold"
+                      style={{
+                        backgroundColor: '#FFFFFF',
+                        color: '#1B3E20',
+                        border: '1px solid #C9DFBC',
+                      }}
+                    >
+                      {pillar.tag}
                     </span>
                   </div>
-                </div>
 
-                {/* Body */}
-                <div className="p-5 sm:p-6">
                   <h3
-                    className="text-lg sm:text-xl font-bold transition-colors group-hover:text-[#38662D] leading-snug"
+                    className="text-base sm:text-lg font-bold leading-snug m-0"
                     style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                   >
-                    {programItem.title}
+                    {pillar.title}
                   </h3>
+
                   <p className="text-sm mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-                    {programItem.description}
+                    {pillar.summary}
                   </p>
-
-                  {/* Metadata */}
-                  <div
-                    className="mt-5 pt-4 space-y-2 text-xs"
-                    style={{ borderTop: '1px solid rgba(75,127,58,0.12)', color: '#445668' }}
-                  >
-                    <div className="flex items-start gap-2">
-                      <Calendar className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                      <span>
-                        <strong>Date:</strong> {programItem.date}
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                      <span>
-                        <strong>Host:</strong> {programItem.hostSchool}
-                      </span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Users className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                      <span>
-                        <strong>Eligibility:</strong> {programItem.targetGrades}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Awards */}
-                  <div
-                    className="mt-4 p-3 rounded-xl text-xs flex items-start gap-2"
-                    style={{
-                      backgroundColor: '#F2F8EF',
-                      border: '1px solid rgba(75,127,58,0.22)',
-                      color: '#1B3E20',
-                    }}
-                  >
-                    <Award className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#38662D' }} />
-                    <span>
-                      <strong>Recognition:</strong> {programItem.awards}
-                    </span>
-                  </div>
                 </div>
-              </div>
 
-              <div className="px-5 sm:px-6 pb-5 sm:pb-6">
-                <a
-                  href="#schools"
-                  className="btn-secondary w-full text-xs sm:text-sm"
+                <div
+                  className="mt-5 pt-3.5 text-xs font-semibold"
+                  style={{
+                    borderTop: '1px solid rgba(75,127,58,0.12)',
+                    color: '#38662D',
+                  }}
                 >
-                  <span>View Participating Schools</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </a>
-              </div>
-            </article>
-          ))}
+                  {pillar.scopeNote}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Link to Official Schedules on Notice Board */}
+        <div
+          className="mt-8 p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          style={{
+            backgroundColor: '#F2F8EF',
+            border: '1px solid #C9DFBC',
+          }}
+        >
+          <div className="flex items-start sm:items-center gap-3">
+            <Bell className="w-5 h-5 shrink-0 mt-0.5 sm:mt-0" style={{ color: '#38662D' }} />
+            <p className="text-xs sm:text-sm m-0" style={{ color: '#1B3E20' }}>
+              Official inter-school gala dates, schedules, and circulars appear on the
+              Public Notice Board when announced by the Education Directorate.
+            </p>
+          </div>
+          <a href="#notice-board" className="btn-secondary text-xs sm:text-sm shrink-0">
+            <span>Check Notice Board</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </a>
         </div>
       </div>
     </section>

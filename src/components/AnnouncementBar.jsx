@@ -2,38 +2,65 @@
 
 import React, { useState, useEffect } from 'react';
 import { AlertCircle, Calendar, Info, ChevronRight, Bell } from 'lucide-react';
+import {
+  getKarachiTodayYmd,
+  sanitizePublicAnnouncement,
+  sanitizePublicHoliday,
+} from '../lib/publicData.js';
 
 /**
  * Top Dynamic Announcement Bar
- * Strictly uses the verified green governance palette (#38662D / #4B7F3A) and critical alert red (#B91C1C)
- * with WCAG 2.2 AA contrast and non-truncated mobile readability.
+ * Renders strictly when a genuine, non-expired public announcement or active gazetted
+ * holiday exists in the backend. Never injects fabricated fallback notice claims.
  */
 export default function AnnouncementBar({
   initialAnnouncement = null,
   initialHoliday = null,
 }) {
-  const [activeAnnouncement, setActiveAnnouncement] = useState(initialAnnouncement);
-  const [upcomingHoliday, setUpcomingHoliday] = useState(initialHoliday);
+  const [activeAnnouncement, setActiveAnnouncement] = useState(() =>
+    sanitizePublicAnnouncement(initialAnnouncement)
+  );
+  const [upcomingHoliday, setUpcomingHoliday] = useState(() =>
+    sanitizePublicHoliday(initialHoliday, getKarachiTodayYmd())
+  );
 
   useEffect(() => {
     let isComponentMounted = true;
 
-    async function syncLatestAnnouncement() {
-      try {
-        const statsResponse = await fetch('/api/v1/public/town-stats');
-        if (statsResponse.ok) {
-          const statsJsonPayload = await statsResponse.json();
-          if (statsJsonPayload.success && statsJsonPayload.data && isComponentMounted) {
-            setActiveAnnouncement(statsJsonPayload.data.activeAnnouncement || null);
-            setUpcomingHoliday(statsJsonPayload.data.upcomingHoliday || null);
+    async function syncLiveAlerts() {
+      const [announcementRes, statsRes] = await Promise.allSettled([
+        fetch('/api/v1/announcements/active'),
+        fetch('/api/v1/public/town-stats'),
+      ]);
+
+      if (!isComponentMounted) return;
+
+      if (announcementRes.status === 'fulfilled' && announcementRes.value.ok) {
+        try {
+          const payload = await announcementRes.value.json();
+          if (payload?.success && isComponentMounted) {
+            setActiveAnnouncement(sanitizePublicAnnouncement(payload.data));
           }
+        } catch {
+          // Retain server-rendered state on malformed response
         }
-      } catch (synchronizationError) {
-        // Retain initial server-rendered properties
+      }
+
+      if (statsRes.status === 'fulfilled' && statsRes.value.ok) {
+        try {
+          const statsPayload = await statsRes.value.json();
+          if (statsPayload?.success && statsPayload?.data && isComponentMounted) {
+            setUpcomingHoliday(
+              sanitizePublicHoliday(statsPayload.data.upcomingHoliday, getKarachiTodayYmd())
+            );
+          }
+        } catch {
+          // Retain server-rendered holiday on parse error
+        }
       }
     }
 
-    syncLatestAnnouncement();
+    syncLiveAlerts();
     return () => {
       isComponentMounted = false;
     };
@@ -67,7 +94,7 @@ export default function AnnouncementBar({
       tagTextColor: '#FFFFFF',
       actionTextColor: '#F2F8EF',
       iconElement: <Info className="w-3.5 h-3.5 shrink-0" />,
-      tagLabel: 'Announcement',
+      tagLabel: 'Public Notice',
       shouldPulse: false,
     },
     EVENT: {
@@ -82,30 +109,32 @@ export default function AnnouncementBar({
     },
   };
 
-  let displayType = 'INFO';
-  let displayMessage =
-    'Official Notice: Admission verification and digital attendance active for Academic Session 2026–27.';
-  let displayActionText = 'View Gazette Notices';
-  let displayActionLink = '#notices';
+  let displayType = null;
+  let displayMessage = '';
+  let displayActionText = '';
+  let displayActionLink = '#notice-board';
 
   if (activeAnnouncement) {
     displayType = styles[activeAnnouncement.type] ? activeAnnouncement.type : 'INFO';
     displayMessage = activeAnnouncement.title
       ? `${activeAnnouncement.title}: ${activeAnnouncement.message}`
       : activeAnnouncement.message;
-    displayActionText = activeAnnouncement.eventDate
-      ? `Gazette Date: ${activeAnnouncement.eventDate}`
-      : 'View Directorate Order';
-    displayActionLink = '#announcement';
-  } else if (upcomingHoliday) {
+    displayActionText = 'Read Full Notice';
+    displayActionLink = '#notice-board';
+  } else if (upcomingHoliday && upcomingHoliday.showInBanner !== false) {
     displayType = 'HOLIDAY';
     const dateText =
       upcomingHoliday.startDate === upcomingHoliday.endDate
         ? upcomingHoliday.startDate
         : `${upcomingHoliday.startDate} to ${upcomingHoliday.endDate}`;
-    displayMessage = `Official Gazette Notice: All Government Schools across Liaquatabad Town will observe ${upcomingHoliday.title} Holiday on ${dateText}.`;
-    displayActionText = 'View Academic Calendar';
-    displayActionLink = '#events';
+    displayMessage = `${upcomingHoliday.title} (${dateText}) — ${upcomingHoliday.reason}`;
+    displayActionText = 'View Notice Board';
+    displayActionLink = '#notice-board';
+  }
+
+  // Hide banner cleanly when no active non-expired public alert or holiday exists
+  if (!displayType) {
+    return null;
   }
 
   const currentTheme = styles[displayType] || styles.INFO;
@@ -142,16 +171,14 @@ export default function AnnouncementBar({
           </p>
         </div>
 
-        {displayActionText && (
-          <a
-            href={displayActionLink}
-            className="inline-flex items-center gap-1 font-semibold text-xs whitespace-nowrap shrink-0 self-start sm:self-center py-0.5 underline-offset-4 hover:underline transition-opacity"
-            style={{ color: currentTheme.actionTextColor }}
-          >
-            <span>{displayActionText}</span>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-          </a>
-        )}
+        <a
+          href={displayActionLink}
+          className="inline-flex items-center gap-1 font-semibold text-xs whitespace-nowrap shrink-0 self-start sm:self-center py-0.5 underline-offset-4 hover:underline transition-opacity"
+          style={{ color: currentTheme.actionTextColor }}
+        >
+          <span>{displayActionText}</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        </a>
       </div>
     </aside>
   );

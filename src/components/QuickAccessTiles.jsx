@@ -4,12 +4,12 @@ import React from 'react';
 import {
   School,
   Bell,
-  FileText,
   BookOpen,
-  BarChart2,
-  Calendar,
-  ClipboardList,
   LogIn,
+  ClipboardList,
+  UserPlus,
+  Calendar,
+  FileCode2,
 } from 'lucide-react';
 import { PORTAL_URL } from '../lib/siteConfig.js';
 
@@ -20,50 +20,50 @@ export default function QuickAccessTiles() {
     {
       icon: School,
       title: 'School Directory',
-      description: 'Find local government schools',
+      description: 'Browse verified government schools',
       href: '#schools',
     },
     {
       icon: Bell,
-      title: 'Latest Notices',
-      description: 'Public announcements',
-      href: '#notices',
-    },
-    {
-      icon: FileText,
-      title: 'Directorate Directives',
-      description: 'Official town orders',
-      href: '#announcement',
+      title: 'Public Notice Board',
+      description: 'Active town announcements & closures',
+      href: '#notice-board',
     },
     {
       icon: BookOpen,
-      title: 'Textbooks & Syllabus',
-      description: 'Free Sindh Textbook PDFs',
+      title: 'Digital Textbook Guide',
+      description: 'Sindh curriculum classes & mediums',
       href: '/ebooks',
     },
     {
-      icon: BarChart2,
-      title: 'Exam Results',
-      description: 'Student report card portal',
+      icon: LogIn,
+      title: 'Portal Sign In',
+      description: 'Students, parents, teachers & HMs',
       href: `${portalUrl}/login`,
-    },
-    {
-      icon: Calendar,
-      title: 'Academic Calendar',
-      description: 'Summits & official events',
-      href: '#events',
     },
     {
       icon: ClipboardList,
       title: 'Student Admission',
-      description: 'Verification & enrollment',
+      description: 'Self-registration & verification',
       href: `${portalUrl}/register-student`,
     },
     {
-      icon: LogIn,
-      title: 'Teacher & Staff Login',
-      description: 'Faculty sign-in portal',
-      href: `${portalUrl}/login`,
+      icon: UserPlus,
+      title: 'Faculty Onboarding',
+      description: 'Teacher & staff account registration',
+      href: `${portalUrl}/register-teacher`,
+    },
+    {
+      icon: Calendar,
+      title: 'Academic Calendar',
+      description: 'Gazetted holidays & schedules',
+      href: '#events',
+    },
+    {
+      icon: FileCode2,
+      title: 'System Documentation',
+      description: 'Platform manuals & governance guides',
+      href: '/documentation',
     },
   ];
 
@@ -86,8 +86,8 @@ export default function QuickAccessTiles() {
           <h2 className="section-heading" style={{ fontFamily: 'var(--font-inter)' }}>
             Frequently Accessed Services
           </h2>
-          <p className="mt-2 text-sm sm:text-base" style={{ color: '#445668' }}>
-            Fast access to essential civic education resources
+          <p className="mt-2 text-sm sm:text-base m-0" style={{ color: '#445668' }}>
+            Direct access to publicly available civic resources and secure portal gateways
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export default function QuickAccessTiles() {
                 </div>
                 <div className="min-w-0">
                   <h3
-                    className="font-bold text-sm leading-snug group-hover:text-[#38662D] transition-colors"
+                    className="font-bold text-sm leading-snug group-hover:text-[#38662D] transition-colors m-0"
                     style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                   >
                     {tileItem.title}

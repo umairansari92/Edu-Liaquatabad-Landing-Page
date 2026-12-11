@@ -1,125 +1,213 @@
 'use client';
 
-import React from 'react';
-import { Calendar, Clock, MapPin, UserCheck } from 'lucide-react';
-import { dynamicEventsData } from '../data/dynamicEvents.js';
+import React, { useState, useEffect } from 'react';
+import { Calendar, Bell, ExternalLink, Info } from 'lucide-react';
+import { PORTAL_URL } from '../lib/siteConfig.js';
+import {
+  getKarachiTodayYmd,
+  sanitizePublicAnnouncement,
+  sanitizePublicHoliday,
+} from '../lib/publicData.js';
 
-export default function EventsAndConferences() {
+/**
+ * 09 — Academic Calendar & Upcoming Town Holidays
+ * Displays strictly verified HolidayCalendar entries and active EVENT announcements
+ * from the backend. Never shows hardcoded placeholder events or invented officers.
+ */
+export default function EventsAndConferences({
+  initialHoliday = null,
+  initialAnnouncement = null,
+}) {
+  const portalUrl = PORTAL_URL;
+
+  const [holiday, setHoliday] = useState(() =>
+    sanitizePublicHoliday(initialHoliday, getKarachiTodayYmd())
+  );
+  const [eventAnnouncement, setEventAnnouncement] = useState(() => {
+    const clean = sanitizePublicAnnouncement(initialAnnouncement);
+    return clean && clean.type === 'EVENT' ? clean : null;
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function syncCalendar() {
+      const [statsRes, annRes] = await Promise.allSettled([
+        fetch('/api/v1/public/town-stats'),
+        fetch('/api/v1/announcements/active'),
+      ]);
+
+      if (!isMounted) return;
+
+      if (statsRes.status === 'fulfilled' && statsRes.value.ok) {
+        try {
+          const json = await statsRes.value.json();
+          if (json?.success && json?.data && isMounted) {
+            setHoliday(
+              sanitizePublicHoliday(json.data.upcomingHoliday, getKarachiTodayYmd())
+            );
+          }
+        } catch {
+          // Retain initial state
+        }
+      }
+
+      if (annRes.status === 'fulfilled' && annRes.value.ok) {
+        try {
+          const annJson = await annRes.value.json();
+          if (annJson?.success && isMounted) {
+            const clean = sanitizePublicAnnouncement(annJson.data);
+            setEventAnnouncement(clean && clean.type === 'EVENT' ? clean : null);
+          }
+        } catch {
+          // Retain initial state
+        }
+      }
+    }
+
+    syncCalendar();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const hasCalendarItems = Boolean(holiday || eventAnnouncement);
+
   return (
     <section
       id="events"
       className="section-padding"
-      style={{ backgroundColor: '#FFFFFF' }}
+      style={{ backgroundColor: '#F8FAF7' }}
     >
       <div className="section-container">
         {/* Header */}
-        <div className="mb-10 sm:mb-12 max-w-2xl">
-          <span className="section-label">
-            <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-            Academic Calendar & Official Assemblies
-          </span>
-          <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-            Conferences, Summits & Faculty Workshops
-          </h2>
-          <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-            Official timeline of Head Masters leadership summits, continuous professional
-            development (CPD) teacher workshops, and town examinations briefings.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div className="max-w-2xl">
+            <span className="section-label">
+              <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
+              Official Calendar &amp; Gazetted Holidays
+            </span>
+            <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
+              Town Academic Calendar &amp; Closures
+            </h2>
+            <p className="text-sm sm:text-base mt-2 m-0 leading-relaxed" style={{ color: '#445668' }}>
+              Active town-wide public holidays and official education events
+              synchronized directly from Education Department schedules.
+            </p>
+          </div>
+
+          <a href={`${portalUrl}/login`} className="btn-accent text-xs sm:text-sm shrink-0">
+            <span>Class &amp; Exam Timetables</span>
+            <ExternalLink className="w-4 h-4 shrink-0" />
+          </a>
         </div>
 
-        {/* Events List */}
-        <div className="space-y-4">
-          {dynamicEventsData.map((eventItem) => (
-            <article
-              key={eventItem.id}
-              className="glass-card glass-card-interactive p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8 group"
-              style={{
-                borderRadius: '20px',
-                backgroundColor: '#F8FAF7',
-              }}
-            >
-              {/* Date Box + Title */}
-              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5 min-w-0 flex-1">
-                {/* Calendar Date Block */}
-                <div
-                  className="w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-center shrink-0 shadow-xs"
-                  style={{
-                    backgroundColor: '#F2F8EF',
-                    border: '1px solid #C9DFBC',
-                  }}
-                >
-                  <span
-                    className="text-[11px] font-bold uppercase tracking-wider"
-                    style={{ color: '#38662D' }}
+        {hasCalendarItems ? (
+          <div className="space-y-4">
+            {holiday && (
+              <article
+                className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white"
+                style={{ borderRadius: '20px' }}
+              >
+                <div className="flex items-start gap-4 min-w-0">
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: '#E3F0DC', border: '1px solid #C9DFBC' }}
                   >
-                    {eventItem.date.month}
-                  </span>
-                  <span
-                    className="text-2xl font-extrabold leading-none tabular-nums"
-                    style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-                  >
-                    {eventItem.date.day}
-                  </span>
-                  <span className="text-[11px] font-medium" style={{ color: '#4E6275' }}>
-                    {eventItem.date.year}
-                  </span>
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <Calendar className="w-6 h-6" style={{ color: '#38662D' }} />
+                  </div>
+                  <div className="min-w-0">
                     <span
-                      className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                      className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide mb-1.5"
                       style={{
-                        backgroundColor: '#E3F0DC',
+                        backgroundColor: '#F2F8EF',
                         color: '#1B3E20',
                         border: '1px solid #C9DFBC',
                       }}
                     >
-                      {eventItem.type}
+                      {String(holiday.holidayType || 'GAZETTED').replace(/_/g, ' ')}
                     </span>
+                    <h3 className="text-base sm:text-lg font-bold m-0" style={{ color: '#102033' }}>
+                      {holiday.title}
+                    </h3>
+                    <p className="text-sm mt-1 m-0" style={{ color: '#445668' }}>
+                      {holiday.reason}
+                    </p>
+                  </div>
+                </div>
+                <div className="text-xs sm:text-sm font-bold shrink-0 sm:text-right" style={{ color: '#38662D' }}>
+                  {holiday.startDate === holiday.endDate
+                    ? holiday.startDate
+                    : `${holiday.startDate} – ${holiday.endDate}`}
+                </div>
+              </article>
+            )}
+
+            {eventAnnouncement && (
+              <article
+                className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white"
+                style={{ borderRadius: '20px' }}
+              >
+                <div className="flex items-start gap-4 min-w-0">
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: '#E3F0DC', border: '1px solid #C9DFBC' }}
+                  >
+                    <Bell className="w-6 h-6" style={{ color: '#38662D' }} />
+                  </div>
+                  <div className="min-w-0">
                     <span
-                      className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                      className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide mb-1.5"
                       style={{
-                        backgroundColor: '#FFFFFF',
-                        color: '#38662D',
-                        border: '1px solid rgba(75,127,58,0.22)',
+                        backgroundColor: '#F2F8EF',
+                        color: '#1B3E20',
+                        border: '1px solid #C9DFBC',
                       }}
                     >
-                      {eventItem.status.replace(/_/g, ' ')}
+                      Scheduled Event
                     </span>
+                    <h3 className="text-base sm:text-lg font-bold m-0" style={{ color: '#102033' }}>
+                      {eventAnnouncement.title}
+                    </h3>
+                    <p className="text-sm mt-1 m-0 line-clamp-2" style={{ color: '#445668' }}>
+                      {eventAnnouncement.message}
+                    </p>
                   </div>
-
-                  <h3
-                    className="text-base sm:text-lg font-bold transition-colors group-hover:text-[#38662D] leading-snug"
-                    style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
-                  >
-                    {eventItem.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed m-0" style={{ color: '#445668' }}>
-                    {eventItem.agenda}
-                  </p>
                 </div>
+                {eventAnnouncement.eventDate && (
+                  <div className="text-xs sm:text-sm font-bold shrink-0 sm:text-right" style={{ color: '#38662D' }}>
+                    {eventAnnouncement.eventDate}
+                  </div>
+                )}
+              </article>
+            )}
+          </div>
+        ) : (
+          <div
+            className="glass-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white"
+            style={{ borderRadius: '20px' }}
+          >
+            <div className="flex items-start gap-3.5">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ backgroundColor: '#F2F8EF', border: '1px solid #C9DFBC' }}
+              >
+                <Info className="w-5 h-5" style={{ color: '#38662D' }} />
               </div>
-
-              {/* Venue & Schedule Column */}
-              <div className="flex flex-col gap-2 text-xs lg:w-72 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#4B7F3A]/15 lg:pl-6">
-                <div className="flex items-start gap-2 font-semibold" style={{ color: '#102033' }}>
-                  <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#38662D' }} />
-                  <span>{eventItem.time}</span>
-                </div>
-                <div className="flex items-start gap-2" style={{ color: '#445668' }}>
-                  <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                  <span>{eventItem.venue}</span>
-                </div>
-                <div className="flex items-start gap-2" style={{ color: '#4E6275' }}>
-                  <UserCheck className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                  <span>Chair: {eventItem.chairperson}</span>
-                </div>
+              <div>
+                <h3 className="text-base font-bold m-0" style={{ color: '#102033' }}>
+                  No Upcoming Public Holidays or Town Assemblies Listed
+                </h3>
+                <p className="text-xs sm:text-sm mt-1 m-0 leading-relaxed" style={{ color: '#445668' }}>
+                  Upcoming gazetted holidays, emergency closures, and official town
+                  events appear here automatically once scheduled by the Education
+                  Directorate. School-specific exam timetables and parent-teacher dates
+                  are available inside the Student &amp; Parent Portal.
+                </p>
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -2,40 +2,45 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import OfficialLogo from './OfficialLogo';
 import { PORTAL_URL } from '../lib/siteConfig.js';
 
-export default function CivicFooter() {
+export default function CivicFooter({ totalSchools = null }) {
   const portalUrl = PORTAL_URL;
 
+  const schoolsPhrase =
+    typeof totalSchools === 'number' && totalSchools > 0
+      ? `across ${totalSchools} active government schools`
+      : 'across government schools in Liaquatabad Town';
+
   const quickLinks = [
+    { label: 'Public Notice Board', href: '/#notice-board' },
+    { label: 'Quick Services', href: '/#quick-access' },
+    { label: 'Institutional Mission', href: '/#about' },
     { label: 'School Directory', href: '/#schools' },
-    { label: 'Latest Notices', href: '/#notices' },
-    { label: 'Free Textbooks', href: '/ebooks' },
-    { label: 'System Documentation', href: '/documentation' },
+    { label: 'Curriculum Guide', href: '/ebooks' },
     { label: 'Academic Calendar', href: '/#events' },
-    { label: 'Leadership Council', href: '/#team' },
   ];
 
   const portalLinks = [
     { label: 'Staff & Teacher Login', href: `${portalUrl}/login` },
     { label: 'Student Self-Registration', href: `${portalUrl}/register-student` },
     { label: 'Teacher Registration', href: `${portalUrl}/register-teacher` },
-    { label: 'Report Card Access', href: `${portalUrl}/login` },
+    { label: 'Report Card & Parent Portal', href: `${portalUrl}/login` },
   ];
 
   const governanceLinks = [
-    { label: 'Platform Overview', href: '/#about' },
+    { label: 'Governance Structure', href: '/#governance' },
+    { label: 'System Documentation', href: '/documentation' },
     { label: 'Security Architecture', href: '/documentation#security-scorecard' },
-    { label: 'Role Governance', href: '/documentation#roles-catalogue' },
-    { label: 'Public Records & Notices', href: '/#notices' },
+    { label: 'Role Permissions', href: '/documentation#roles-catalogue' },
     { label: 'Sitemap', href: '/sitemap.xml' },
   ];
 
   return (
     <footer id="contact" style={{ backgroundColor: '#102619', color: '#FFFFFF' }}>
-      {/* CTA Strip */}
+      {/* Unified Final Portal CTA Strip */}
       <div
         className="py-10 sm:py-12 border-b"
         style={{ borderColor: 'rgba(255,255,255,0.10)' }}
@@ -103,29 +108,19 @@ export default function CivicFooter() {
             </div>
             <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.75)' }}>
               Official public education portal of Town Municipal Corporation (TMC) Liaquatabad,
-              providing coordinated multi-school administration, verified academic records, and digital
-              transparency across 45+ government schools.
+              supporting coordinated multi-school administration, verified academic records, and
+              digital transparency {schoolsPhrase}.
             </p>
 
-            {/* Official Directorate Contact Details */}
+            {/* Official Location (Zero Placeholder XXXX Numbers) */}
             <address className="mt-5 space-y-2.5 not-italic">
               <div className="flex items-start gap-2.5 text-xs" style={{ color: 'rgba(255,255,255,0.78)' }}>
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#A7C895' }} />
-                <span>Town Office, Liaquatabad, Karachi, Sindh, Pakistan</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs" style={{ color: 'rgba(255,255,255,0.78)' }}>
-                <Phone className="w-4 h-4 shrink-0" style={{ color: '#A7C895' }} />
-                <span>+92-21-XXXX-XXXX</span>
+                <span>Education Directorate, Town Office Liaquatabad, Karachi, Sindh, Pakistan</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs" style={{ color: 'rgba(255,255,255,0.78)' }}>
                 <Mail className="w-4 h-4 shrink-0" style={{ color: '#A7C895' }} />
-                <a
-                  href="mailto:education@liaquatabad-dmc.gov.pk"
-                  className="hover:text-[#A7C895] transition-colors no-underline break-all"
-                  style={{ color: 'rgba(255,255,255,0.78)' }}
-                >
-                  education@liaquatabad-dmc.gov.pk
-                </a>
+                <span>School-specific inquiries are handled at respective campuses or inside the portal.</span>
               </div>
             </address>
           </div>
@@ -180,7 +175,7 @@ export default function CivicFooter() {
               className="font-bold text-sm mb-4"
               style={{ color: '#FFFFFF', fontFamily: 'var(--font-inter)' }}
             >
-              Governance &amp; Policies
+              Governance &amp; Docs
             </h3>
             <ul className="space-y-1.5 m-0 p-0 list-none">
               {governanceLinks.map((governanceLink) => (
@@ -198,7 +193,7 @@ export default function CivicFooter() {
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
+      {/* Bottom Bar */}
       <div
         className="py-5 border-t"
         style={{ borderColor: 'rgba(255,255,255,0.10)' }}

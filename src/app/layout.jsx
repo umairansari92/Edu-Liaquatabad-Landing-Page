@@ -69,7 +69,7 @@ export const metadata = {
     siteName: 'Edu Liaquatabad — TMC Education Department',
     title: 'Edu Liaquatabad — Public Education Gateway (TMC Liaquatabad)',
     description:
-      'Official public education portal for 45+ government schools in Liaquatabad Town: verified school directory, public circulars, Sindh textbooks, and digital portal access.',
+      'Official public education portal for government schools in Liaquatabad Town: verified school directory, public notices, curriculum guides, and digital portal access.',
     images: [
       {
         url: `${SITE_URL}/og-liaquatabad-dmc.jpg`,
@@ -144,7 +144,7 @@ export default async function RootLayout({ children }) {
         <main id="main-content" className="flex-1">{children}</main>
 
         {/* Official Civic Footer */}
-        <CivicFooter />
+        <CivicFooter totalSchools={townStats.metrics?.totalSchools ?? null} />
       </body>
     </html>
   );

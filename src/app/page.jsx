@@ -1,49 +1,54 @@
 import React from 'react';
 import HeroSection from '../components/HeroSection.jsx';
-import ExecutiveAnnouncementCard from '../components/ExecutiveAnnouncementCard.jsx';
+import PublicNoticeBoard from '../components/PublicNoticeBoard.jsx';
 import QuickAccessTiles from '../components/QuickAccessTiles.jsx';
 import SchoolFinder from '../components/SchoolFinder.jsx';
 import EducationalPrograms from '../components/EducationalPrograms.jsx';
 import EventsAndConferences from '../components/EventsAndConferences.jsx';
 import LeadershipTeam from '../components/LeadershipTeam.jsx';
-import PublicNotices from '../components/PublicNotices.jsx';
 import ResourceLibrary from '../components/ResourceLibrary.jsx';
 import CampusLifeGallery from '../components/CampusLifeGallery.jsx';
-import { fetchTownStats } from '../lib/fetchTownStats.js';
-import { PORTAL_URL } from '../lib/siteConfig.js';
+import { fetchPublicTownData } from '../lib/publicData.js';
 import {
-  ShieldCheck,
   School,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
 
 export default async function HomePage() {
-  const portalUrl = PORTAL_URL;
-  const townStats = await fetchTownStats();
+  const townData = await fetchPublicTownData();
+  const totalSchools = townData.metrics?.totalSchools;
+  const enrolledStudents = townData.metrics?.enrolledStudents;
 
-  const enrolledStudentsFormatted =
-    typeof townStats.metrics.enrolledStudents === 'number'
-      ? townStats.metrics.enrolledStudents.toLocaleString()
-      : townStats.metrics.enrolledStudents;
+  const schoolsNetworkPhrase =
+    townData.statsAvailable && typeof totalSchools === 'number'
+      ? `${totalSchools} active public schools`
+      : 'public schools across Liaquatabad Town';
 
-  const currentDdoName =
-    townStats.activeAnnouncement?.announcerDesignation?.includes('DDO')
-      ? townStats.activeAnnouncement.announcerName
-      : 'Muhammad Asif Khan';
+  const studentsPhrase =
+    townData.statsAvailable && typeof enrolledStudents === 'number'
+      ? ` for ${enrolledStudents.toLocaleString()} actively enrolled students`
+      : '';
 
   return (
     <div>
-      {/* 1. Hero Section with Live Initial Metrics */}
-      <HeroSection initialMetrics={townStats.metrics} />
+      {/* 02 & 03. Hero Section & Verified Live Statistics */}
+      <HeroSection
+        initialMetrics={townData.metrics}
+        initialStatsAvailable={townData.statsAvailable}
+      />
 
-      {/* 2. DDO / Directorate Executive Announcement Bulletin */}
-      <ExecutiveAnnouncementCard initialAnnouncement={townStats.activeAnnouncement} />
+      {/* 04. Live Public Notice Board (Real Non-Expired Announcements & Gazetted Holidays) */}
+      <PublicNoticeBoard
+        initialAnnouncement={townData.activeAnnouncement}
+        initialHoliday={townData.upcomingHoliday}
+        initialAvailable={townData.announcementAvailable || townData.statsAvailable}
+      />
 
-      {/* 3. Quick Access Tiles */}
+      {/* 05. Quick Services */}
       <QuickAccessTiles />
 
-      {/* 4. About the Department */}
+      {/* 06. Institutional Mandate & Mission */}
       <section
         id="about"
         className="section-padding"
@@ -51,7 +56,7 @@ export default async function HomePage() {
       >
         <div className="section-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Left: Narrative */}
+            {/* Left: Institutional Mission */}
             <div>
               <span className="section-label">
                 <span
@@ -65,18 +70,17 @@ export default async function HomePage() {
               </h2>
               <p className="text-sm sm:text-base mt-4 leading-relaxed m-0" style={{ color: '#445668' }}>
                 Operating under Town Municipal Corporation (TMC) Liaquatabad, the Education
-                Department oversees {townStats.metrics.totalSchools}+ public schools, providing
-                universal free education, standardized science curriculum, continuous teacher
-                professional development, and rigorous examination integrity for over{' '}
-                {enrolledStudentsFormatted} students.
+                Department oversees {schoolsNetworkPhrase}, supporting universal free
+                schooling, structured curriculum delivery, daily attendance governance, and
+                transparent academic record-keeping{studentsPhrase}.
               </p>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  'Sindh Education Act 2013 Compliance',
-                  '100% Free Textbooks & Stationery',
-                  'Solar-Powered Classrooms & Labs',
-                  'Digital Attendance Monitoring',
+                  'Sindh Education Governance Standards',
+                  'Role-Isolated Campus Accountability',
+                  'Verified Parent-School Coordination',
+                  'Digital Attendance & Leave Oversight',
                 ].map((complianceItem) => (
                   <div key={complianceItem} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#38662D' }} />
@@ -88,7 +92,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right: Network Overview Card */}
+            {/* Right: Institutional Network Card (No Fabricated Personal Names) */}
             <div className="glass-card p-6 sm:p-7" style={{ backgroundColor: '#F8FAF7' }}>
               <h3
                 className="font-bold text-base sm:text-lg flex items-center gap-2 mb-3.5 m-0"
@@ -98,21 +102,21 @@ export default async function HomePage() {
                 <span>One Connected Education Network</span>
               </h3>
               <p className="text-sm leading-relaxed m-0" style={{ color: '#445668' }}>
-                Every public school in Liaquatabad is digitally linked to the central Town
-                Directorate. School Head Masters, class teachers, students, and parents
-                collaborate in real time through our unified platform.
+                Municipal schools in Liaquatabad connect directly to the Town Directorate
+                platform, empowering Head Masters, teachers, support staff, students, and
+                verified parents to collaborate securely.
               </p>
 
               <div className="mt-5 space-y-2.5">
                 {[
                   {
-                    label: 'Town Education Officer (DDO):',
-                    value: currentDdoName,
+                    label: 'Administrative Authority:',
+                    value: 'Office of the Town Education Officer (DDO)',
                     valueColor: '#102033',
                   },
                   {
-                    label: 'Supervisory Wings:',
-                    value: 'Male & Female Sectors Active',
+                    label: 'Supervisory Coverage:',
+                    value: 'Boys, Girls & Co-Education Wings',
                     valueColor: '#38662D',
                   },
                 ].map((infoRow) => (
@@ -129,11 +133,12 @@ export default async function HomePage() {
                 ))}
               </div>
 
-              <a
-                href="#schools"
-                className="btn-primary w-full mt-6 text-sm"
-              >
-                <span>Browse All {townStats.metrics.totalSchools}+ Schools</span>
+              <a href="#schools" className="btn-primary w-full mt-6 text-sm">
+                <span>
+                  {townData.statsAvailable && typeof totalSchools === 'number'
+                    ? `Browse All ${totalSchools} Schools`
+                    : 'Browse Town Schools'}
+                </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
             </div>
@@ -141,87 +146,29 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. School Finder */}
-      <SchoolFinder />
+      {/* 07. Live Town Schools Directory (Backend Connected) */}
+      <SchoolFinder
+        initialSchools={townData.schools}
+        initialSchoolsAvailable={townData.schoolsAvailable}
+      />
 
-      {/* 6. Educational Programs */}
+      {/* 08. Academic & Co-Curricular Focus */}
       <EducationalPrograms />
 
-      {/* 7. Conferences & Events */}
-      <EventsAndConferences />
+      {/* 09. Academic Calendar & Upcoming Town Holidays */}
+      <EventsAndConferences
+        initialHoliday={townData.upcomingHoliday}
+        initialAnnouncement={townData.activeAnnouncement}
+      />
 
-      {/* 8. Leadership Team */}
+      {/* 10. Municipal Governance & Accountability Structure */}
       <LeadershipTeam />
 
-      {/* 9. Public Notices */}
-      <PublicNotices />
-
-      {/* 10. Resource Library */}
+      {/* 11. Sindh Education Resource Hub */}
       <ResourceLibrary />
 
-      {/* 11. Campus Life Gallery */}
+      {/* 12. Campus Standards & Safeguarded Media Policy */}
       <CampusLifeGallery />
-
-      {/* 12. Final CTA Banner */}
-      <section className="section-padding" style={{ backgroundColor: '#F2F8EF' }}>
-        <div className="section-container">
-          <div
-            className="rounded-3xl px-5 sm:px-10 lg:px-14 py-10 sm:py-12 text-center relative overflow-hidden bg-white"
-            style={{
-              border: '1px solid rgba(75,127,58,0.16)',
-              boxShadow: '0 12px 36px rgba(16,38,25,0.06)',
-            }}
-          >
-            {/* Subtle Green Ambient Accent */}
-            <div
-              aria-hidden="true"
-              className="absolute pointer-events-none"
-              style={{
-                top: '-60px',
-                right: '-60px',
-                width: '260px',
-                height: '260px',
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(75,127,58,0.08) 0%, transparent 70%)',
-              }}
-            />
-
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <span className="section-label justify-center">
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                Secure Government Access
-              </span>
-              <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-                Ready to Access the Official Portal?
-              </h2>
-              <p
-                className="mt-3 text-sm sm:text-base leading-relaxed m-0"
-                style={{ color: '#445668' }}
-              >
-                Students, parents, teachers, and school leadership can sign in with their
-                verified government credentials for attendance, report cards, and
-                administrative tasks.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
-                <a
-                  href={`${portalUrl}/login`}
-                  className="btn-primary px-7 py-3.5 text-sm group w-full sm:w-auto"
-                >
-                  <span>Access Secure Portal</span>
-                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
-                </a>
-                <a
-                  href={`${portalUrl}/register-student`}
-                  className="btn-secondary px-7 py-3.5 text-sm w-full sm:w-auto"
-                >
-                  <span>Student Admission Verification</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
