@@ -7,14 +7,16 @@ import {
   MapPin,
   GraduationCap,
   Phone,
+  Mail,
   BookOpen,
   Users,
+  Layers,
+  Clock,
+  Building2,
   X,
   ExternalLink,
   RefreshCw,
   AlertCircle,
-  Info,
-  Building2,
 } from 'lucide-react';
 import OfficialLogo from './OfficialLogo.jsx';
 import { PORTAL_URL } from '../lib/siteConfig.js';
@@ -40,8 +42,8 @@ function formatGradeRange(gradeRange) {
   }
   const low = gradeRange.lowestGrade || '1';
   const high = gradeRange.highestGrade || '';
-  if (!high || low === high) return `Class ${low}`;
-  return `Classes ${low}–${high}`;
+  if (!high || low === high) return `Grade ${low}`;
+  return `Grades ${low} to ${high}`;
 }
 
 function formatMediumLabel(medium) {
@@ -52,11 +54,15 @@ function formatMediumLabel(medium) {
   return medium;
 }
 
+function formatCountValue(numericValue) {
+  return typeof numericValue === 'number' ? numericValue.toLocaleString() : '—';
+}
+
 /**
  * 07 — Live Town Schools Directory
- * Connected directly to GET /api/v1/public/schools without hardcoded fake fallback schools.
- * Displays all verified backend fields cleanly and gracefully labels extended fields
- * not yet returned by the public directory endpoint.
+ * Connected directly to GET /api/v1/public/schools displaying real registered
+ * school profile statistics (enrolled students, teachers, support staff, classes,
+ * sections, Head Master, EMIS/code, office contact, and daily/Friday timings).
  */
 export default function SchoolFinder({
   initialSchools = [],
@@ -142,13 +148,15 @@ export default function SchoolFinder({
       const codeText = String(schoolItem.schoolCode || '').toLowerCase();
       const addressText = String(schoolItem.address || '').toLowerCase();
       const emisText = String(schoolItem.emisCode || '').toLowerCase();
+      const hmText = String(schoolItem.headMaster || '').toLowerCase();
 
       const matchesQuery =
         !cleanedQuery ||
         nameText.includes(cleanedQuery) ||
         codeText.includes(cleanedQuery) ||
         addressText.includes(cleanedQuery) ||
-        emisText.includes(cleanedQuery);
+        emisText.includes(cleanedQuery) ||
+        hmText.includes(cleanedQuery);
 
       const schoolBlock = extractSchoolBlock(schoolItem.address);
       const matchesArea = selectedArea === 'ALL' || schoolBlock === selectedArea;
@@ -191,8 +199,9 @@ export default function SchoolFinder({
             Official Government Schools in Liaquatabad
           </h2>
           <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-            Search active public schools registered by Education Department
-            administrators. Select any school to inspect verified institutional details.
+            Search active public schools registered in the municipal database. Select any
+            school card to view its verified Institutional Profile, Head Master, staff
+            strength, enrolled students, and daily timings.
           </p>
         </div>
 
@@ -205,7 +214,7 @@ export default function SchoolFinder({
         >
           <div className="relative">
             <label htmlFor="school-search-input" className="sr-only">
-              Search government schools by name, code, or block
+              Search government schools by name, code, EMIS, HM name, or block
             </label>
             <Search
               className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none"
@@ -216,7 +225,7 @@ export default function SchoolFinder({
               type="search"
               value={query}
               onChange={(inputChangeEvent) => setQuery(inputChangeEvent.target.value)}
-              placeholder="Search by school name, code (e.g. BRLAG, MMH4S), or block..."
+              placeholder="Search by school name, code, EMIS, Head Master, or block..."
               className="w-full min-h-[46px] pl-11 pr-4 py-3 rounded-xl text-sm bg-white border-[1.5px] border-[#4B7F3A]/25 text-[#102033] placeholder:text-[#4E6275] focus:outline-none focus:border-[#4B7F3A] focus:ring-4 focus:ring-[#4B7F3A]/10 transition-all"
             />
           </div>
@@ -405,7 +414,7 @@ export default function SchoolFinder({
                   style={{ borderRadius: '20px' }}
                 >
                   <div>
-                    {/* Authentic Institutional Card Header (Zero Stock Photos) */}
+                    {/* Header Badges & Official Crest */}
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {schoolItem.schoolCode && (
@@ -442,13 +451,28 @@ export default function SchoolFinder({
                       {schoolItem.name}
                     </h3>
 
-                    {/* Verified Location & Attributes */}
+                    {/* Core Profile Details */}
                     <div className="mt-3.5 space-y-2 text-xs" style={{ color: '#445668' }}>
                       <div className="flex items-start gap-2">
                         <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
                         <span className="line-clamp-2">{schoolItem.address || 'Liaquatabad Town, Karachi'}</span>
                       </div>
+
                       <div className="flex items-center gap-2">
+                        <GraduationCap className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
+                        <span className="truncate">
+                          <strong>HM:</strong> {schoolItem.headMaster || 'Appointment pending'}
+                        </span>
+                      </div>
+
+                      {schoolItem.contactPhone && (
+                        <div className="flex items-center gap-2">
+                          <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
+                          <span>{schoolItem.contactPhone}</span>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <Users className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
                         <span>{genderLabel}</span>
                         {gradeLabel && (
@@ -457,18 +481,57 @@ export default function SchoolFinder({
                             <span>{gradeLabel}</span>
                           </>
                         )}
+                        {mediums.length > 0 && (
+                          <>
+                            <span aria-hidden="true">•</span>
+                            <span>{mediums.join(' & ')}</span>
+                          </>
+                        )}
                       </div>
-                      {mediums.length > 0 && (
-                        <div className="flex items-center gap-2">
-                          <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-                          <span>Medium: {mediums.join(' & ')}</span>
-                        </div>
-                      )}
+                    </div>
+
+                    {/* Live Strength Counters (Matching Institutional Profile) */}
+                    <div
+                      className="mt-4 pt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"
+                      style={{ borderTop: '1px solid rgba(75,127,58,0.12)' }}
+                    >
+                      <div className="p-2 rounded-xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
+                        <span className="text-sm font-bold tabular-nums" style={{ color: '#102033' }}>
+                          {formatCountValue(schoolItem.studentCount)}
+                        </span>
+                        <p className="text-[11px] m-0" style={{ color: '#4E6275' }}>
+                          Students
+                        </p>
+                      </div>
+                      <div className="p-2 rounded-xl bg-[#F2F8EF] border border-[#C9DFBC]">
+                        <span className="text-sm font-bold tabular-nums" style={{ color: '#38662D' }}>
+                          {formatCountValue(schoolItem.teacherCount)}
+                        </span>
+                        <p className="text-[11px] m-0" style={{ color: '#1B3E20' }}>
+                          Teachers
+                        </p>
+                      </div>
+                      <div className="p-2 rounded-xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
+                        <span className="text-sm font-bold tabular-nums" style={{ color: '#102033' }}>
+                          {formatCountValue(schoolItem.nonTeachingStaffCount)}
+                        </span>
+                        <p className="text-[11px] m-0" style={{ color: '#4E6275' }}>
+                          Support
+                        </p>
+                      </div>
+                      <div className="p-2 rounded-xl bg-[#F2F8EF] border border-[#C9DFBC]">
+                        <span className="text-sm font-bold tabular-nums" style={{ color: '#38662D' }}>
+                          {formatCountValue(schoolItem.classesCount)}
+                        </span>
+                        <p className="text-[11px] m-0" style={{ color: '#1B3E20' }}>
+                          Classes
+                        </p>
+                      </div>
                     </div>
                   </div>
 
                   {/* Card Footer Action */}
-                  <div className="mt-5 pt-3.5" style={{ borderTop: '1px solid rgba(75,127,58,0.12)' }}>
+                  <div className="mt-4 pt-3" style={{ borderTop: '1px solid rgba(75,127,58,0.12)' }}>
                     <button
                       type="button"
                       onClick={(clickEvent) => {
@@ -477,7 +540,7 @@ export default function SchoolFinder({
                       }}
                       className="w-full min-h-[40px] flex items-center justify-between text-xs font-bold text-[#38662D] hover:text-[#1B3E20] transition-colors cursor-pointer text-left"
                     >
-                      <span>View School Details</span>
+                      <span>View Institutional Profile</span>
                       <ExternalLink className="w-4 h-4 shrink-0" />
                     </button>
                   </div>
@@ -487,7 +550,7 @@ export default function SchoolFinder({
           </div>
         )}
 
-        {/* Accessible Real-Data School Detail Modal */}
+        {/* Accessible Full Institutional Profile Modal */}
         {selectedSchool && (
           <div
             role="dialog"
@@ -498,7 +561,7 @@ export default function SchoolFinder({
             onClick={() => setSelectedSchool(null)}
           >
             <div
-              className="relative w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden my-4 max-h-[92vh] flex flex-col bg-white border border-[#4B7F3A]/20"
+              className="relative w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden my-4 max-h-[92vh] flex flex-col bg-white border border-[#4B7F3A]/20"
               onClick={(modalClickEvent) => modalClickEvent.stopPropagation()}
             >
               {/* Modal Header */}
@@ -522,13 +585,18 @@ export default function SchoolFinder({
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
                       {selectedSchool.schoolCode && (
                         <span
                           className="px-2 py-0.5 rounded text-[11px] font-bold font-mono text-white"
                           style={{ backgroundColor: '#38662D' }}
                         >
                           {selectedSchool.schoolCode}
+                        </span>
+                      )}
+                      {selectedSchool.emisCode && (
+                        <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-white text-[#102033] border border-[#C9DFBC]">
+                          EMIS: {selectedSchool.emisCode}
                         </span>
                       )}
                       <span className="text-xs font-semibold" style={{ color: '#38662D' }}>
@@ -558,129 +626,227 @@ export default function SchoolFinder({
 
               {/* Modal Body */}
               <div className="p-4 sm:p-6 lg:p-8 overflow-y-auto space-y-6">
-                {/* Verified Public Attributes */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  <div className="p-4 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
-                    <p className="text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: '#4E6275' }}>
-                      School Code
-                    </p>
-                    <p className="text-sm font-bold font-mono mt-1 m-0" style={{ color: '#102033' }}>
-                      {selectedSchool.schoolCode || 'Not assigned'}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
-                    <p className="text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: '#4E6275' }}>
-                      Academic Grades
-                    </p>
-                    <p className="text-sm font-bold mt-1 m-0" style={{ color: '#102033' }}>
-                      {formatGradeRange(selectedSchool.gradeRange) || 'Configured per campus'}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15 sm:col-span-2 lg:col-span-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: '#4E6275' }}>
-                      Instruction Mediums
-                    </p>
-                    <p className="text-sm font-bold mt-1 m-0" style={{ color: '#38662D' }}>
-                      {Array.isArray(selectedSchool.supportedMediums) && selectedSchool.supportedMediums.length > 0
-                        ? selectedSchool.supportedMediums.map(formatMediumLabel).join(', ')
-                        : 'Urdu / English'}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Address & Contact */}
-                <div
-                  className="p-5 rounded-2xl space-y-3 text-sm"
-                  style={{
-                    backgroundColor: '#F8FAF7',
-                    border: '1px solid rgba(75,127,58,0.14)',
-                  }}
-                >
-                  <h4 className="text-xs font-bold uppercase tracking-wider m-0 flex items-center gap-1.5" style={{ color: '#38662D' }}>
-                    <Building2 className="w-4 h-4 shrink-0" />
-                    Verified Campus Location &amp; Directory Details
-                  </h4>
-
-                  <div className="space-y-2 text-xs sm:text-sm" style={{ color: '#445668' }}>
-                    <div className="flex items-start gap-2.5">
-                      <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                      <span>
-                        <strong>Address:</strong> {selectedSchool.address || 'Liaquatabad Town, Karachi'}
-                      </span>
+                {/* 4 Live Institutional Strength KPIs (Matching Institutional Profile) */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div className="p-4 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#E3F0DC] text-[#38662D]">
+                      <GraduationCap className="w-5 h-5" />
                     </div>
-                    <div className="flex items-start gap-2.5">
-                      <GraduationCap className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                      <span>
-                        <strong>Head Master:</strong>{' '}
-                        {selectedSchool.headMaster || 'Available inside authenticated School Portal'}
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-bold uppercase tracking-wider block" style={{ color: '#4E6275' }}>
+                        Registered Students
                       </span>
-                    </div>
-                    <div className="flex items-start gap-2.5">
-                      <Phone className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
-                      <span>
-                        <strong>Campus Contact:</strong>{' '}
-                        {selectedSchool.contactPhone || 'Managed through Education Directorate Office'}
+                      <span className="text-xl sm:text-2xl font-extrabold tabular-nums block" style={{ color: '#102033' }}>
+                        {formatCountValue(selectedSchool.studentCount)}
+                      </span>
+                      <span className="text-[11px] block" style={{ color: '#445668' }}>
+                        Active enrollments
                       </span>
                     </div>
                   </div>
-                </div>
 
-                {/* Extended Strength & Facilities Availability (Never Invented) */}
-                <div
-                  className="p-5 rounded-2xl space-y-3"
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid rgba(75,127,58,0.16)',
-                  }}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider m-0 flex items-center gap-1.5" style={{ color: '#38662D' }}>
-                      <Info className="w-4 h-4 shrink-0" />
-                      Staff, Enrollment &amp; Facilities Summary
-                    </h4>
+                  <div className="p-4 rounded-2xl bg-[#F2F8EF] border border-[#C9DFBC] flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-white text-[#38662D] border border-[#C9DFBC]">
+                      <Users className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-bold uppercase tracking-wider block" style={{ color: '#1B3E20' }}>
+                        Teaching Faculty
+                      </span>
+                      <span className="text-xl sm:text-2xl font-extrabold tabular-nums block" style={{ color: '#38662D' }}>
+                        {formatCountValue(selectedSchool.teacherCount)}
+                      </span>
+                      <span className="text-[11px] block" style={{ color: '#38662D' }}>
+                        Active teachers
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                    <div className="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
-                      <span className="text-sm font-bold" style={{ color: '#102033' }}>
-                        {typeof selectedSchool.studentCount === 'number'
-                          ? selectedSchool.studentCount.toLocaleString()
-                          : 'Portal Sync'}
-                      </span>
-                      <p className="text-[11px] m-0 mt-0.5" style={{ color: '#4E6275' }}>
-                        Enrolled Students
-                      </p>
+                  <div className="p-4 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-white text-[#102033] border border-[#4B7F3A]/15">
+                      <Building2 className="w-5 h-5" />
                     </div>
-                    <div className="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
-                      <span className="text-sm font-bold" style={{ color: '#38662D' }}>
-                        {typeof selectedSchool.teacherCount === 'number'
-                          ? selectedSchool.teacherCount.toLocaleString()
-                          : 'Portal Sync'}
-                      </span>
-                      <p className="text-[11px] m-0 mt-0.5" style={{ color: '#4E6275' }}>
-                        Teaching Staff
-                      </p>
-                    </div>
-                    <div className="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
-                      <span className="text-sm font-bold" style={{ color: '#38662D' }}>
-                        {typeof selectedSchool.nonTeachingStaffCount === 'number'
-                          ? selectedSchool.nonTeachingStaffCount.toLocaleString()
-                          : 'Portal Sync'}
-                      </span>
-                      <p className="text-[11px] m-0 mt-0.5" style={{ color: '#4E6275' }}>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-bold uppercase tracking-wider block" style={{ color: '#4E6275' }}>
                         Support Staff
-                      </p>
+                      </span>
+                      <span className="text-xl sm:text-2xl font-extrabold tabular-nums block" style={{ color: '#102033' }}>
+                        {formatCountValue(selectedSchool.nonTeachingStaffCount)}
+                      </span>
+                      <span className="text-[11px] block" style={{ color: '#445668' }}>
+                        Administrative &amp; facility staff
+                      </span>
                     </div>
                   </div>
 
-                  <p className="text-xs leading-relaxed m-0" style={{ color: '#4E6275' }}>
-                    Per-school HM contact, faculty/non-teaching headcounts, and verified campus
-                    facility checklists require expansion of the public school-detail endpoint and
-                    are accessible to authorized stakeholders inside the portal.
-                  </p>
+                  <div className="p-4 rounded-2xl bg-[#F2F8EF] border border-[#C9DFBC] flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-white text-[#38662D] border border-[#C9DFBC]">
+                      <Layers className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-bold uppercase tracking-wider block" style={{ color: '#1B3E20' }}>
+                        Academic Units
+                      </span>
+                      <span className="text-xl sm:text-2xl font-extrabold tabular-nums block" style={{ color: '#38662D' }}>
+                        {formatCountValue(selectedSchool.classesCount)}{' '}
+                        <span className="text-xs font-semibold">Classes</span>
+                      </span>
+                      <span className="text-[11px] block" style={{ color: '#38662D' }}>
+                        {formatCountValue(selectedSchool.sectionsCount)} active sections
+                      </span>
+                    </div>
+                  </div>
                 </div>
+
+                {/* 3 Institutional Metadata Columns */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* Card 1: Registration */}
+                  <div className="p-5 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15 space-y-3 text-xs sm:text-sm">
+                    <h4 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: '#38662D' }}>
+                      Institutional Registration
+                    </h4>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        SEMIS / School Code
+                      </span>
+                      <strong className="font-mono" style={{ color: '#102033' }}>
+                        {selectedSchool.emisCode || selectedSchool.schoolCode || '—'}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        Institution Category
+                      </span>
+                      <strong style={{ color: '#102033' }}>
+                        {LEVEL_LABELS[selectedSchool.schoolType] || selectedSchool.schoolType}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        Instruction Mediums
+                      </span>
+                      <strong style={{ color: '#38662D' }}>
+                        {Array.isArray(selectedSchool.supportedMediums) && selectedSchool.supportedMediums.length > 0
+                          ? selectedSchool.supportedMediums.map(formatMediumLabel).join(', ')
+                          : 'Urdu, English'}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {/* Card 2: Academic Structure */}
+                  <div className="p-5 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15 space-y-3 text-xs sm:text-sm">
+                    <h4 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: '#38662D' }}>
+                      Academic Structure
+                    </h4>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        Grade Levels
+                      </span>
+                      <strong style={{ color: '#102033' }}>
+                        {formatGradeRange(selectedSchool.gradeRange) || 'Configured per campus'}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        Daily Schedule
+                      </span>
+                      <strong style={{ color: '#102033' }}>
+                        {selectedSchool.timings?.regular
+                          ? `${selectedSchool.timings.regular.startTime} – ${selectedSchool.timings.regular.endTime}`
+                          : '08:00 – 13:30'}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        Active Sections
+                      </span>
+                      <strong style={{ color: '#102033' }}>
+                        {typeof selectedSchool.sectionsCount === 'number'
+                          ? `${selectedSchool.sectionsCount} active sections`
+                          : '—'}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {/* Card 3: Administration & Location */}
+                  <div className="p-5 rounded-2xl bg-[#F8FAF7] border border-[#4B7F3A]/15 space-y-3 text-xs sm:text-sm">
+                    <h4 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: '#38662D' }}>
+                      School Administration &amp; Contact
+                    </h4>
+                    <div>
+                      <span className="text-xs block" style={{ color: '#4E6275' }}>
+                        Head Master in Charge
+                      </span>
+                      <strong style={{ color: '#102033' }}>
+                        {selectedSchool.headMaster || 'Appointment pending'}
+                      </strong>
+                      {selectedSchool.headMasterDesignation && (
+                        <span className="text-xs block mt-0.5" style={{ color: '#38662D' }}>
+                          {selectedSchool.headMasterDesignation}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <Phone className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
+                      <span style={{ color: '#445668' }}>
+                        {selectedSchool.contactPhone || 'Campus contact not listed publicly'}
+                      </span>
+                    </div>
+                    {selectedSchool.contactEmail && (
+                      <div className="flex items-start gap-2">
+                        <Mail className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
+                        <span className="font-mono text-xs break-all" style={{ color: '#445668' }}>
+                          {selectedSchool.contactEmail}
+                        </span>
+                      </div>
+                    )}
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#4B7F3A' }} />
+                      <span style={{ color: '#445668' }}>
+                        {selectedSchool.address || 'Liaquatabad Town Centre, Karachi'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Operational Timings Panel (PKT UTC+5) */}
+                {selectedSchool.timings && (
+                  <div className="p-5 rounded-2xl bg-white border border-[#4B7F3A]/16 space-y-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F2F8EF] text-[#38662D] border border-[#C9DFBC] shrink-0">
+                        <Clock className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold m-0" style={{ color: '#102033' }}>
+                          School Operational Timings
+                        </h4>
+                        <p className="text-xs m-0" style={{ color: '#4E6275' }}>
+                          Enforced in Pakistan Standard Time (Asia/Karachi PKT, UTC+5)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="p-4 rounded-xl bg-[#F8FAF7] border border-[#4B7F3A]/15">
+                        <span className="text-[11px] font-bold uppercase tracking-wider block" style={{ color: '#38662D' }}>
+                          Regular Days (Mon – Thu, Sat)
+                        </span>
+                        <span className="text-base font-bold mt-1 block tabular-nums" style={{ color: '#102033' }}>
+                          {selectedSchool.timings.regular?.startTime} – {selectedSchool.timings.regular?.endTime}
+                        </span>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-[#F2F8EF] border border-[#C9DFBC]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider block" style={{ color: '#1B3E20' }}>
+                          Friday Special (Jummah)
+                        </span>
+                        <span className="text-base font-bold mt-1 block tabular-nums" style={{ color: '#102033' }}>
+                          {selectedSchool.timings.friday?.startTime} – {selectedSchool.timings.friday?.endTime}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Action CTA Footer */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-1">
