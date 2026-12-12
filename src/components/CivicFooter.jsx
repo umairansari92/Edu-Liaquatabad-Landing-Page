@@ -11,36 +11,36 @@ export default function CivicFooter({ totalSchools = null }) {
 
   const schoolsPhrase =
     typeof totalSchools === 'number' && totalSchools > 0
-      ? `across ${totalSchools} active government schools`
+      ? `across ${totalSchools} government schools`
       : 'across government schools in Liaquatabad Town';
 
   const quickLinks = [
-    { label: 'Public Notice Board', href: '/#notice-board' },
+    { label: 'Notice Board', href: '/#notice-board' },
     { label: 'Quick Services', href: '/#quick-access' },
-    { label: 'Institutional Mission', href: '/#about' },
-    { label: 'School Directory', href: '/#schools' },
+    { label: 'About Schools', href: '/#about' },
+    { label: 'Schools Directory', href: '/#schools' },
     { label: 'Curriculum Guide', href: '/ebooks' },
-    { label: 'Academic Calendar', href: '/#events' },
+    { label: 'Holidays & Events', href: '/#events' },
   ];
 
   const portalLinks = [
-    { label: 'Staff & Teacher Login', href: `${portalUrl}/login` },
-    { label: 'Student Self-Registration', href: `${portalUrl}/register-student` },
-    { label: 'Teacher Registration', href: `${portalUrl}/register-teacher` },
-    { label: 'Report Card & Parent Portal', href: `${portalUrl}/login` },
+    { label: 'Portal Sign In', href: `${portalUrl}/login` },
+    { label: 'Student Registration', href: `${portalUrl}/register-student` },
+    { label: 'Staff Registration', href: `${portalUrl}/register-teacher` },
+    { label: 'Report Cards & Parent Portal', href: `${portalUrl}/login` },
   ];
 
   const governanceLinks = [
-    { label: 'Governance Structure', href: '/#governance' },
+    { label: 'School Teams & Leadership', href: '/#governance' },
     { label: 'System Documentation', href: '/documentation' },
-    { label: 'Security Architecture', href: '/documentation#security-scorecard' },
-    { label: 'Role Permissions', href: '/documentation#roles-catalogue' },
+    { label: 'Security Overview', href: '/documentation#security-scorecard' },
+    { label: 'User Roles', href: '/documentation#roles-catalogue' },
     { label: 'Sitemap', href: '/sitemap.xml' },
   ];
 
   return (
     <footer id="contact" style={{ backgroundColor: '#102619', color: '#FFFFFF' }}>
-      {/* Unified Final Portal CTA Strip */}
+      {/* Portal Call to Action Strip */}
       <div
         className="py-10 sm:py-12 border-b"
         style={{ borderColor: 'rgba(255,255,255,0.10)' }}
@@ -51,10 +51,10 @@ export default function CivicFooter({ totalSchools = null }) {
               className="text-xl sm:text-2xl font-bold m-0"
               style={{ color: '#FFFFFF', fontFamily: 'var(--font-inter)' }}
             >
-              Ready to Access the Official Portal?
+              Ready to Sign In to the School Portal?
             </h2>
             <p className="mt-2 text-sm m-0" style={{ color: 'rgba(255,255,255,0.78)' }}>
-              Students, parents, teachers, and school leadership can sign in with verified credentials.
+              Students, parents, teachers, and Head Masters can sign in with their school accounts.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
@@ -62,7 +62,7 @@ export default function CivicFooter({ totalSchools = null }) {
               href={`${portalUrl}/login`}
               className="btn-primary w-full sm:w-auto px-6 py-3 text-sm"
             >
-              <span>Access Secure Portal</span>
+              <span>Sign In to Portal</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
             <a
@@ -74,7 +74,7 @@ export default function CivicFooter({ totalSchools = null }) {
                 color: '#FFFFFF',
               }}
             >
-              <span>Student Admission</span>
+              <span>Student Registration</span>
             </a>
           </div>
         </div>
@@ -107,20 +107,19 @@ export default function CivicFooter({ totalSchools = null }) {
               </div>
             </div>
             <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              Official public education portal of Town Municipal Corporation (TMC) Liaquatabad,
-              supporting coordinated multi-school administration, verified academic records, and
-              digital transparency {schoolsPhrase}.
+              Official public education website for Town Municipal Corporation (TMC) Liaquatabad,
+              helping families, teachers, and staff stay connected {schoolsPhrase}.
             </p>
 
-            {/* Official Location (Zero Placeholder XXXX Numbers) */}
+            {/* Town Office Address */}
             <address className="mt-5 space-y-2.5 not-italic">
               <div className="flex items-start gap-2.5 text-xs" style={{ color: 'rgba(255,255,255,0.78)' }}>
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#A7C895' }} />
-                <span>Education Directorate, Town Office Liaquatabad, Karachi, Sindh, Pakistan</span>
+                <span>Education Department, Town Office Liaquatabad, Karachi, Sindh, Pakistan</span>
               </div>
-              <div className="flex items-center gap-2.5 text-xs" style={{ color: 'rgba(255,255,255,0.78)' }}>
-                <Mail className="w-4 h-4 shrink-0" style={{ color: '#A7C895' }} />
-                <span>School-specific inquiries are handled at respective campuses or inside the portal.</span>
+              <div className="flex items-start gap-2.5 text-xs" style={{ color: 'rgba(255,255,255,0.78)' }}>
+                <Mail className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#A7C895' }} />
+                <span>For school questions, contact your school office or sign in to the portal.</span>
               </div>
             </address>
           </div>
@@ -169,13 +168,13 @@ export default function CivicFooter({ totalSchools = null }) {
             </ul>
           </div>
 
-          {/* Governance Links */}
+          {/* Governance & Docs */}
           <div>
             <h3
               className="font-bold text-sm mb-4"
               style={{ color: '#FFFFFF', fontFamily: 'var(--font-inter)' }}
             >
-              Governance &amp; Docs
+              About &amp; Documentation
             </h3>
             <ul className="space-y-1.5 m-0 p-0 list-none">
               {governanceLinks.map((governanceLink) => (

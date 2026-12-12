@@ -3,42 +3,37 @@
 import React from 'react';
 import { Camera, ShieldCheck, FlaskConical, BookOpen, Sun, HeartHandshake } from 'lucide-react';
 
-const campusFocusAreas = [
+const schoolLifePillars = [
   {
     icon: FlaskConical,
-    category: 'STEM & Computing',
-    title: 'Practical Classrooms & Science Focus',
+    category: 'Science & Computers',
+    title: 'Practical Classroom Learning',
     description:
-      'Schools prioritize structured science instruction, inquiry demonstrations, and foundational digital literacy.',
+      'Schools focus on clear science lessons, classroom demonstrations, and basic computer skills.',
   },
   {
     icon: BookOpen,
-    category: 'Multilingual Study',
-    title: 'Reading & Textbook Access',
+    category: 'Reading & Writing',
+    title: 'Urdu, English & Sindhi Learning',
     description:
-      'Aligned across Urdu, English, and Sindhi instruction mediums under Sindh curriculum guidelines.',
+      'Students learn in Urdu, English, and Sindhi using official Sindh textbooks.',
   },
   {
     icon: Sun,
-    category: 'Campus Operations',
-    title: 'Daily Campus Timings & Readiness',
+    category: 'Daily Routines',
+    title: 'Consistent School Hours',
     description:
-      'Configured opening windows, attendance verification, and drinking water access monitored by campus HMs.',
+      'Every school follows regular daily school hours, attendance checks, and clean water access.',
   },
   {
     icon: HeartHandshake,
-    category: 'Student Welfare',
-    title: 'Safe, Verified Learning Spaces',
+    category: 'Student Safety',
+    title: 'Safe, Respectful Campuses',
     description:
-      'Student dignity and privacy are protected across all public communications with strict zero-PII media governance.',
+      'We protect student privacy and never share personal student details or photos publicly without permission.',
   },
 ];
 
-/**
- * 12 — Campus Standards & Safeguarded Media Notice
- * Eliminates misleading foreign stock photos previously captioned as local schools,
- * while retaining the campus-life section cleanly until verified municipal photography exists.
- */
 export default function CampusLifeGallery() {
   return (
     <section
@@ -51,20 +46,20 @@ export default function CampusLifeGallery() {
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="section-label justify-center">
             <Camera className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-            Campus Standards &amp; Privacy Governance
+            Student Life &amp; Privacy
           </span>
           <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-            Inside Our Public School Environment
+            What Matters Inside Our Schools
           </h2>
           <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-            Core learning standards upheld across Liaquatabad Town government campuses,
-            paired with strict child-privacy safeguards for any public gallery photography.
+            Every campus focuses on safe classrooms, practical learning, and protecting
+            student privacy.
           </p>
         </div>
 
-        {/* Verified Campus Standards Cards */}
+        {/* School Environment Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {campusFocusAreas.map((item) => {
+          {schoolLifePillars.map((item) => {
             const Icon = item.icon;
             return (
               <article
@@ -99,7 +94,7 @@ export default function CampusLifeGallery() {
           })}
         </div>
 
-        {/* Transparent Media Notice */}
+        {/* Clear Photo Policy Note */}
         <div
           className="mt-8 p-4 sm:p-5 rounded-2xl flex items-start sm:items-center gap-3 text-xs sm:text-sm"
           style={{
@@ -110,9 +105,8 @@ export default function CampusLifeGallery() {
         >
           <ShieldCheck className="w-5 h-5 shrink-0 mt-0.5 sm:mt-0" style={{ color: '#38662D' }} />
           <span>
-            Verified campus photography is published only after municipal authorization and
-            student privacy review. Placeholder stock photos are never displayed as real
-            school campuses.
+            Real photos from local campuses will be shared here once approved by the
+            Education Department. We never use generic stock photos in place of our schools.
           </span>
         </div>
       </div>

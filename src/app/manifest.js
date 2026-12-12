@@ -3,7 +3,7 @@ export default function manifest() {
     name: 'Edu Liaquatabad — Education Department Liaquatabad Town (TMC)',
     short_name: 'Edu Liaquatabad',
     description:
-      'Official public education gateway for Town Municipal Corporation (TMC) Liaquatabad Town — school directory, official circulars, and free Sindh textbooks.',
+      'Public education website for Town Municipal Corporation (TMC) Liaquatabad Town — schools directory, public notices, curriculum guides, and portal sign-in.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F8FBFD',

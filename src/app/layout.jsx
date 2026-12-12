@@ -24,7 +24,7 @@ export const metadata = {
     template: '%s | Edu Liaquatabad — TMC Education',
   },
   description:
-    'Official digital government education gateway for Town Municipal Corporation (TMC) Liaquatabad Town. Verified school directory, free Sindh textbooks, official circulars, and portal access.',
+    'Public education website for Town Municipal Corporation (TMC) Liaquatabad Town. Browse government schools, public notices, curriculum guides, and sign in to the school portal.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
@@ -67,23 +67,23 @@ export const metadata = {
     locale: 'en_PK',
     url: `${SITE_URL}/`,
     siteName: 'Edu Liaquatabad — TMC Education Department',
-    title: 'Edu Liaquatabad — Public Education Gateway (TMC Liaquatabad)',
+    title: 'Edu Liaquatabad — Education Department, TMC Liaquatabad',
     description:
-      'Official public education portal for government schools in Liaquatabad Town: verified school directory, public notices, curriculum guides, and digital portal access.',
+      'Public education website for government schools in Liaquatabad Town: schools directory, public notices, curriculum guides, and school portal sign-in.',
     images: [
       {
         url: `${SITE_URL}/og-liaquatabad-dmc.jpg`,
         width: 1200,
         height: 630,
-        alt: 'Edu Liaquatabad — Town Municipal Corporation (TMC) Education Department Public Gateway',
+        alt: 'Town Municipal Corporation (TMC) Liaquatabad Education Department banner',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Edu Liaquatabad — Public Education Gateway (TMC Liaquatabad)',
+    title: 'Edu Liaquatabad — Education Department, TMC Liaquatabad',
     description:
-      'Official public education gateway for government schools in Liaquatabad Town: school directory, official circulars, and free Sindh textbooks.',
+      'Find government schools in Liaquatabad Town, read public notices, browse curriculum guides, and sign in to the school portal.',
     images: [`${SITE_URL}/og-liaquatabad-dmc.jpg`],
   },
 };

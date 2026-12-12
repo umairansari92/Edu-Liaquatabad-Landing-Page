@@ -11,23 +11,23 @@ export default function ResourceLibrary() {
   const resourceCategories = [
     {
       icon: BookOpen,
-      title: 'Sindh Curriculum Guide',
-      badge: 'Classes ECCE–XII',
-      description: 'Browse subjects and Urdu, English & Sindhi instruction mediums',
+      title: 'Curriculum Subjects',
+      badge: 'Kachi – Class XII',
+      description: 'Browse subjects taught in Urdu, English, and Sindhi across every grade',
       href: '/ebooks',
     },
     {
       icon: FileText,
-      title: 'Official Circulars & Orders',
-      badge: 'Portal Archive',
-      description: 'School notices and official circulars distributed inside the portal',
+      title: 'Notices & Circulars',
+      badge: 'School Portal',
+      description: 'Read official school circulars and announcements after signing in',
       href: `${portalUrl}/login`,
     },
     {
       icon: GraduationCap,
-      title: 'Homework & Syllabi',
-      badge: 'Student & Parent Access',
-      description: 'Verified class homework and academic schedules per enrolled school',
+      title: 'Homework & Schedules',
+      badge: 'Students & Parents',
+      description: 'View class homework, exam dates, and timetables inside the portal',
       href: `${portalUrl}/login`,
     },
   ];
@@ -47,23 +47,23 @@ export default function ResourceLibrary() {
                 className="w-1.5 h-1.5 rounded-full inline-block"
                 style={{ backgroundColor: '#4B7F3A' }}
               />
-              Public Education Resources
+              Learning Resources
             </span>
             <h2 className="section-heading" style={{ fontFamily: 'var(--font-inter)' }}>
-              Sindh Education Resource Hub
+              Textbooks &amp; Study Resources
             </h2>
             <p className="mt-2 text-sm sm:text-base m-0" style={{ color: '#445668' }}>
-              Curriculum overview for Sindh Textbook Board subjects and direct pathways to
-              verified school documents inside the portal.
+              Look up curriculum subjects by class, or sign in to the school portal for
+              circulars and homework.
             </p>
           </div>
           <Link href="/ebooks" className="btn-primary text-xs sm:text-sm shrink-0 self-start sm:self-auto">
-            <span>Open Curriculum Guide</span>
+            <span>Browse Curriculum Guide</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 
-        {/* Resource Access Cards (Zero Fake Counts / Zero Dead Downloads) */}
+        {/* Resource Access Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           {resourceCategories.map((categoryItem) => {
             const Icon = categoryItem.icon;
@@ -105,7 +105,7 @@ export default function ResourceLibrary() {
                     color: '#38662D',
                   }}
                 >
-                  <span>Open Resource</span>
+                  <span>Open</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </div>
               </a>

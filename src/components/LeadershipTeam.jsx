@@ -3,68 +3,68 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Building2, Users, GraduationCap, Briefcase } from 'lucide-react';
 
-const governanceTiers = [
+const schoolManagementTeams = [
   {
-    id: 'directorate',
-    category: 'ADMIN',
-    tier: 'Tier 01 • Town Directorate',
-    roleTitle: 'Town Education Office (DDO & Town Administration)',
+    id: 'town-office',
+    category: 'TOWN',
+    tier: 'Town Office',
+    roleTitle: 'Town Education Officer (DDO) & Town Administration',
     icon: Building2,
-    scope: 'Liaquatabad Town Wide',
+    scope: 'Across Liaquatabad Town',
     responsibilities:
-      'Oversees all active municipal schools, publishes town-wide notices and holiday schedules, manages school registration, and authorizes staff transfers.',
+      'Coordinates public schools across the town, publishes public notices and holiday schedules, registers schools, and manages staff assignments.',
   },
   {
     id: 'supervisors',
     category: 'OVERSIGHT',
-    tier: 'Tier 02 • Cluster Oversight',
-    roleTitle: 'Supervisory Inspection Squad',
+    tier: 'School Supervision',
+    roleTitle: 'School Supervisors',
     icon: ShieldCheck,
-    scope: 'Assigned School Clusters',
+    scope: 'Assigned Schools',
     responsibilities:
-      'Conducts digital school inspections, reviews campus compliance and attendance trends across assigned clusters, and escalates operational needs to Town Administration.',
+      'Visits assigned schools, reviews daily attendance and classroom needs, and helps solve day-to-day issues with the Town Education Office.',
   },
   {
     id: 'headmasters',
-    category: 'CAMPUS',
-    tier: 'Tier 03 • Campus Leadership',
-    roleTitle: 'School Head Masters (HMs)',
+    category: 'SCHOOL',
+    tier: 'School Leadership',
+    roleTitle: 'Head Masters',
     icon: Briefcase,
-    scope: 'Individual School Campus',
+    scope: 'Individual School',
     responsibilities:
-      'Leads daily school operations, verifies parent-student link requests, approves faculty attendance and leaves, manages timetables, and oversees examination integrity.',
+      'Leads daily school operations, reviews parent link requests, approves staff attendance and leave, and oversees classes and exams.',
   },
   {
-    id: 'faculty',
-    category: 'CAMPUS',
-    tier: 'Tier 04 • Academic & Support Staff',
-    roleTitle: 'Class Teachers & Support Personnel',
+    id: 'staff',
+    category: 'SCHOOL',
+    tier: 'Classroom & Campus Team',
+    roleTitle: 'Teachers & Non-Teaching Staff',
     icon: GraduationCap,
-    scope: 'Assigned Classes & Campus Duty',
+    scope: 'Classes & Campus',
     responsibilities:
-      'Maintains daily student attendance, assigns homework, enters verified exam marks, and supports safe campus operations alongside lower-grade support staff.',
+      'Teachers record daily student attendance, share homework, and enter exam marks, while non-teaching staff help keep school campuses safe, clean, and welcoming.',
   },
 ];
 
 /**
- * 10 — Municipal Governance & Oversight Structure
- * Presents verified institutional roles and accountability hierarchy from docs/RBAC.md
- * without displaying fabricated officer names, years of experience, or stock photos.
+ * 10 — How Schools Are Managed
+ * Clear, everyday overview of town and campus roles without invented personal names
+ * or bureaucratic wording.
  */
 export default function LeadershipTeam() {
   const [activeTab, setActiveTab] = useState('ALL');
 
   const tabs = [
-    { id: 'ALL', label: 'All Governance Tiers' },
-    { id: 'ADMIN', label: 'Town Directorate' },
-    { id: 'OVERSIGHT', label: 'Inspection Oversight' },
-    { id: 'CAMPUS', label: 'School Leadership & Staff' },
+    { id: 'ALL', label: 'All Teams' },
+    { id: 'TOWN', label: 'Town Office' },
+    { id: 'OVERSIGHT', label: 'School Supervision' },
+    { id: 'SCHOOL', label: 'School Staff' },
   ];
 
   const filtered =
     activeTab === 'ALL'
-      ? governanceTiers
-      : governanceTiers.filter((item) => item.category === activeTab);
+      ? schoolManagementTeams
+      : schoolManagementTeams.filter((item) => item.category === activeTab);
 
   return (
     <section
@@ -78,14 +78,14 @@ export default function LeadershipTeam() {
           <div className="max-w-2xl">
             <span className="section-label">
               <Users className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-              Municipal Accountability Framework
+              How Our Schools Are Managed
             </span>
             <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-              Education Governance &amp; Oversight Structure
+              School Teams &amp; Leadership
             </h2>
             <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-              Each level of Liaquatabad Town&apos;s municipal education hierarchy operates
-              within clear school-scoped permissions and auditable digital accountability.
+              See how the Town Education Office, supervisors, Head Masters, teachers, and
+              non-teaching staff work together to support students.
             </p>
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function LeadershipTeam() {
         {/* Accessible Filter Tabs */}
         <div
           role="group"
-          aria-label="Filter governance tiers"
+          aria-label="Filter school teams"
           className="flex flex-wrap items-center gap-2 mb-8"
         >
           {tabs.map((tabOption) => {
@@ -119,13 +119,13 @@ export default function LeadershipTeam() {
           })}
         </div>
 
-        {/* Governance Hierarchy Grid */}
+        {/* Team Role Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {filtered.map((tierItem) => {
-            const Icon = tierItem.icon;
+          {filtered.map((teamItem) => {
+            const Icon = teamItem.icon;
             return (
               <article
-                key={tierItem.id}
+                key={teamItem.id}
                 className="glass-card glass-card-interactive p-6 flex flex-col justify-between bg-[#F8FAF7]"
                 style={{ borderRadius: '20px' }}
               >
@@ -145,7 +145,7 @@ export default function LeadershipTeam() {
                         border: '1px solid #C9DFBC',
                       }}
                     >
-                      {tierItem.tier}
+                      {teamItem.tier}
                     </span>
                   </div>
 
@@ -153,11 +153,11 @@ export default function LeadershipTeam() {
                     className="text-base sm:text-lg font-bold m-0 leading-snug"
                     style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                   >
-                    {tierItem.roleTitle}
+                    {teamItem.roleTitle}
                   </h3>
 
                   <p className="text-sm mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-                    {tierItem.responsibilities}
+                    {teamItem.responsibilities}
                   </p>
                 </div>
 
@@ -168,7 +168,7 @@ export default function LeadershipTeam() {
                     color: '#38662D',
                   }}
                 >
-                  <span>Operational Boundary: {tierItem.scope}</span>
+                  <span>Area of Work: {teamItem.scope}</span>
                 </div>
               </article>
             );

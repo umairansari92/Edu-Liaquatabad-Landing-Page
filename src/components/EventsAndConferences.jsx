@@ -10,9 +10,8 @@ import {
 } from '../lib/publicData.js';
 
 /**
- * 09 — Academic Calendar & Upcoming Town Holidays
- * Displays strictly verified HolidayCalendar entries and active EVENT announcements
- * from the backend. Never shows hardcoded placeholder events or invented officers.
+ * 09 — School Calendar & Upcoming Holidays
+ * Shows active public holidays and scheduled town-wide events from the backend.
  */
 export default function EventsAndConferences({
   initialHoliday = null,
@@ -31,7 +30,7 @@ export default function EventsAndConferences({
   useEffect(() => {
     let isMounted = true;
 
-    async function syncCalendar() {
+    async function loadCalendar() {
       const [statsRes, annRes] = await Promise.allSettled([
         fetch('/api/v1/public/town-stats'),
         fetch('/api/v1/announcements/active'),
@@ -65,7 +64,7 @@ export default function EventsAndConferences({
       }
     }
 
-    syncCalendar();
+    loadCalendar();
     return () => {
       isMounted = false;
     };
@@ -85,19 +84,19 @@ export default function EventsAndConferences({
           <div className="max-w-2xl">
             <span className="section-label">
               <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-              Official Calendar &amp; Gazetted Holidays
+              School Calendar
             </span>
             <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-              Town Academic Calendar &amp; Closures
+              Holidays &amp; Upcoming Events
             </h2>
             <p className="text-sm sm:text-base mt-2 m-0 leading-relaxed" style={{ color: '#445668' }}>
-              Active town-wide public holidays and official education events
-              synchronized directly from Education Department schedules.
+              Current public holidays and scheduled town-wide events announced by the
+              Education Department.
             </p>
           </div>
 
           <a href={`${portalUrl}/login`} className="btn-accent text-xs sm:text-sm shrink-0">
-            <span>Class &amp; Exam Timetables</span>
+            <span>View School Schedules in Portal</span>
             <ExternalLink className="w-4 h-4 shrink-0" />
           </a>
         </div>
@@ -125,7 +124,7 @@ export default function EventsAndConferences({
                         border: '1px solid #C9DFBC',
                       }}
                     >
-                      {String(holiday.holidayType || 'GAZETTED').replace(/_/g, ' ')}
+                      {String(holiday.holidayType || 'PUBLIC HOLIDAY').replace(/_/g, ' ')}
                     </span>
                     <h3 className="text-base sm:text-lg font-bold m-0" style={{ color: '#102033' }}>
                       {holiday.title}
@@ -164,7 +163,7 @@ export default function EventsAndConferences({
                         border: '1px solid #C9DFBC',
                       }}
                     >
-                      Scheduled Event
+                      Upcoming Event
                     </span>
                     <h3 className="text-base sm:text-lg font-bold m-0" style={{ color: '#102033' }}>
                       {eventAnnouncement.title}
@@ -196,13 +195,12 @@ export default function EventsAndConferences({
               </div>
               <div>
                 <h3 className="text-base font-bold m-0" style={{ color: '#102033' }}>
-                  No Upcoming Public Holidays or Town Assemblies Listed
+                  No Upcoming Holidays or Events
                 </h3>
                 <p className="text-xs sm:text-sm mt-1 m-0 leading-relaxed" style={{ color: '#445668' }}>
-                  Upcoming gazetted holidays, emergency closures, and official town
-                  events appear here automatically once scheduled by the Education
-                  Directorate. School-specific exam timetables and parent-teacher dates
-                  are available inside the Student &amp; Parent Portal.
+                  Scheduled public holidays and town-wide events will show up here when
+                  announced. To check your school&apos;s class timetable or exam schedule,
+                  sign in to the school portal.
                 </p>
               </div>
             </div>

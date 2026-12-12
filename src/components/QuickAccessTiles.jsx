@@ -19,50 +19,50 @@ export default function QuickAccessTiles() {
   const tiles = [
     {
       icon: School,
-      title: 'School Directory',
-      description: 'Browse verified government schools',
+      title: 'Schools Directory',
+      description: 'Find a local government school',
       href: '#schools',
     },
     {
       icon: Bell,
-      title: 'Public Notice Board',
-      description: 'Active town announcements & closures',
+      title: 'Notice Board',
+      description: 'Current town notices & closures',
       href: '#notice-board',
     },
     {
       icon: BookOpen,
-      title: 'Digital Textbook Guide',
-      description: 'Sindh curriculum classes & mediums',
+      title: 'Curriculum & Books',
+      description: 'Subjects taught from Kachi to Class XII',
       href: '/ebooks',
     },
     {
       icon: LogIn,
       title: 'Portal Sign In',
-      description: 'Students, parents, teachers & HMs',
+      description: 'For students, parents, teachers & HMs',
       href: `${portalUrl}/login`,
     },
     {
       icon: ClipboardList,
-      title: 'Student Admission',
-      description: 'Self-registration & verification',
+      title: 'Student Registration',
+      description: 'Register a student account',
       href: `${portalUrl}/register-student`,
     },
     {
       icon: UserPlus,
-      title: 'Faculty Onboarding',
-      description: 'Teacher & staff account registration',
+      title: 'Staff Registration',
+      description: 'Register a teacher or staff account',
       href: `${portalUrl}/register-teacher`,
     },
     {
       icon: Calendar,
-      title: 'Academic Calendar',
-      description: 'Gazetted holidays & schedules',
+      title: 'School Calendar',
+      description: 'Upcoming holidays & town events',
       href: '#events',
     },
     {
       icon: FileCode2,
-      title: 'System Documentation',
-      description: 'Platform manuals & governance guides',
+      title: 'User Guides & Help',
+      description: 'Portal guides and documentation',
       href: '/documentation',
     },
   ];
@@ -84,10 +84,11 @@ export default function QuickAccessTiles() {
             Quick Services
           </span>
           <h2 className="section-heading" style={{ fontFamily: 'var(--font-inter)' }}>
-            Frequently Accessed Services
+            Popular Services
           </h2>
           <p className="mt-2 text-sm sm:text-base m-0" style={{ color: '#445668' }}>
-            Direct access to publicly available civic resources and secure portal gateways
+            Fast access to school directories, public notices, curriculum guides, and portal
+            sign-in.
           </p>
         </div>
 

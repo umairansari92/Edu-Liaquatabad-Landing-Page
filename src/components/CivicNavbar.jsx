@@ -117,21 +117,21 @@ export default function CivicNavbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Search Icon */}
+            {/* Search Icon */}
           <a
             href="/#schools"
-            aria-label="Search Government Schools"
+            aria-label="Browse schools directory"
             className="w-11 h-11 rounded-xl hidden md:inline-flex items-center justify-center text-[#445668] hover:text-[#1B3E20] hover:bg-[#4B7F3A]/10 transition-colors"
           >
             <Search className="w-4 h-4" />
           </a>
 
-          {/* Tablet / Desktop Access Portal Button — hidden on <640px so header never crowds */}
+          {/* Tablet / Desktop Sign In Button */}
           <a
             href={`${portalUrl}/login`}
             className="btn-primary hidden sm:inline-flex text-xs md:text-sm px-4 py-2.5"
           >
-            <span>Access Portal</span>
+            <span>Portal Sign In</span>
           </a>
 
           {/* Touch-Friendly Hamburger Button (44x44px minimum target) */}
@@ -191,7 +191,7 @@ export default function CivicNavbar() {
                 className="btn-primary w-full justify-center text-sm"
                 onClick={() => setIsMenuOpen(false)}
               >
-                <span>Access Education Portal</span>
+                <span>Sign In to School Portal</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
             </div>

@@ -23,7 +23,7 @@ export function getKarachiTodayYmd(referenceDate = new Date()) {
 export function formatPublicAuthorityTitle(rawDesignation) {
   const cleaned = typeof rawDesignation === 'string' ? rawDesignation.trim() : '';
   if (!cleaned) {
-    return 'Education Directorate Administration';
+    return 'Town Education Office';
   }
 
   const upper = cleaned.toUpperCase();
@@ -33,13 +33,13 @@ export function formatPublicAuthorityTitle(rawDesignation) {
     upper.includes('ROOT_ADMIN') ||
     upper.includes('PLATFORM ROOT')
   ) {
-    return 'Education Directorate Administration';
+    return 'Town Education Office';
   }
   if (upper === 'SUPER_ADMIN') {
-    return 'Director of Education Services';
+    return 'Director of Education';
   }
   if (upper === 'ADMIN') {
-    return 'Town Education Administration';
+    return 'Town Education Office';
   }
 
   return cleaned;

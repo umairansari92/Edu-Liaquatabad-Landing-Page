@@ -15,7 +15,7 @@ export default function OfficialLogo({
   className = '',
   showText = false,
   textVariant = 'default', // 'default' | 'footer'
-  alt = 'Official Emblem of Town Municipal Corporation Liaquatabad • Education Department',
+  alt = 'Town Municipal Corporation (TMC) Liaquatabad Education Department emblem',
 }) {
   const [imageFailed, setImageFailed] = useState(false);
 

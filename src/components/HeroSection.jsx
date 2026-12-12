@@ -40,7 +40,7 @@ export default function HeroSection({
   useEffect(() => {
     let isComponentMounted = true;
 
-    async function synchronizePublicMetrics() {
+    async function loadLiveMetrics() {
       try {
         const statsResponse = await fetch('/api/v1/public/town-stats');
         if (!statsResponse.ok) return;
@@ -65,11 +65,11 @@ export default function HeroSection({
           });
         }
       } catch {
-        // Keep initial SSR state; never inject fabricated baseline numbers
+        // Keep initial SSR state without substituting placeholder numbers
       }
     }
 
-    synchronizePublicMetrics();
+    loadLiveMetrics();
     return () => {
       isComponentMounted = false;
     };
@@ -83,24 +83,24 @@ export default function HeroSection({
   const statCards = [
     {
       value: formatMetric(metrics.totalSchools),
-      label: 'Active Government Schools',
-      sub: 'Primary, Elementary & Secondary',
+      label: 'Government Schools',
+      sub: 'Public schools across the town',
       icon: School,
       color: '#4B7F3A',
       bgColor: 'rgba(75,127,58,0.10)',
     },
     {
       value: formatMetric(metrics.enrolledStudents),
-      label: 'Active Enrolled Students',
-      sub: 'Verified Active Student Records',
+      label: 'Students',
+      sub: 'Currently enrolled across schools',
       icon: GraduationCap,
       color: '#38662D',
       bgColor: 'rgba(56,102,45,0.10)',
     },
     {
       value: formatMetric(metrics.totalStaff),
-      label: 'Teaching & Supervisory Staff',
-      sub: 'Active Teachers, HMs & Supervisors',
+      label: 'Teachers & School Leaders',
+      sub: 'Active teachers, head masters & supervisors',
       icon: Users,
       color: '#1B3E20',
       bgColor: 'rgba(27,62,32,0.10)',
@@ -109,15 +109,15 @@ export default function HeroSection({
 
   const schoolsSummaryPhrase =
     statsAvailable && typeof metrics.totalSchools === 'number'
-      ? `all ${metrics.totalSchools} active government schools`
-      : 'government schools across Liaquatabad Town';
+      ? `all ${metrics.totalSchools} government schools`
+      : 'public schools across Liaquatabad Town';
 
   return (
     <section
       className="relative py-12 sm:py-16 lg:py-20 overflow-hidden"
       style={{ backgroundColor: '#F2F8EF' }}
     >
-      {/* Subtle Ambient Background Glows */}
+      {/* Subtle Background Accents */}
       <div
         aria-hidden="true"
         className="absolute pointer-events-none"
@@ -144,7 +144,7 @@ export default function HeroSection({
       />
 
       <div className="section-container relative z-10 text-center">
-        {/* Institutional Eyebrow */}
+        {/* Official Town Badge */}
         <div
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-6 max-w-full"
           style={{
@@ -157,7 +157,7 @@ export default function HeroSection({
             variant="custom"
             useTransparent={true}
             className="w-5 h-5 shrink-0"
-            alt="TMC Liaquatabad Emblem"
+            alt="Town Municipal Corporation Liaquatabad emblem"
           />
           <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase truncate">
             Town Municipal Corporation (TMC) Liaquatabad • Education Department
@@ -174,7 +174,7 @@ export default function HeroSection({
         >
           Education for Every Child.{' '}
           <span className="block sm:inline" style={{ color: '#38662D' }}>
-            A Connected Digital Future for Liaquatabad.
+            A Stronger Future for Liaquatabad.
           </span>
         </h1>
 
@@ -183,18 +183,17 @@ export default function HeroSection({
           className="mt-5 text-[clamp(0.95rem,1.4vw,1.125rem)] max-w-2xl mx-auto leading-relaxed"
           style={{ color: '#445668', fontFamily: 'var(--font-inter)' }}
         >
-          The official public education gateway connecting {schoolsSummaryPhrase},
-          teachers, students, parents, and supervisory leadership under the
-          Education Department of Liaquatabad Town.
+          Explore {schoolsSummaryPhrase} in Liaquatabad Town — check school profiles,
+          public notices, curriculum guides, and sign in to your school portal.
         </p>
 
-        {/* Primary Call to Actions */}
+        {/* Primary Calls to Action */}
         <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-md sm:max-w-none mx-auto">
           <a
             href={`${portalUrl}/login`}
             className="btn-primary w-full sm:w-auto px-7 py-3.5 text-sm group"
           >
-            <span>Access Education Portal</span>
+            <span>Open School Portal</span>
             <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
           </a>
 
@@ -203,7 +202,7 @@ export default function HeroSection({
             className="btn-secondary w-full sm:w-auto px-6 py-3.5 text-sm"
           >
             <School className="w-4 h-4 shrink-0" />
-            <span>Explore Town Schools</span>
+            <span>Browse Schools</span>
           </a>
 
           <a
@@ -211,11 +210,11 @@ export default function HeroSection({
             className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 text-[#1B3E20] hover:bg-[#E3F0DC]/70 transition-colors"
           >
             <BookOpen className="w-4 h-4 shrink-0" />
-            <span>Sindh Curriculum &amp; Books</span>
+            <span>Curriculum &amp; Textbooks</span>
           </a>
         </div>
 
-        {/* 03 — Live Verified Statistics / Metrics */}
+        {/* 03 — Verified School & Enrollment Totals */}
         <div
           id="metrics"
           className="mt-12 sm:mt-14 pt-8 sm:pt-10"
@@ -261,17 +260,15 @@ export default function HeroSection({
               <>
                 <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: '#38662D' }} />
                 <span>
-                  Live totals synchronized from the Education Department database.
-                  Verified town attendance rate and graduate records will appear once
-                  dedicated public aggregates are published.
+                  Live counts come directly from our school database. Town-wide attendance
+                  rates and graduate totals will appear once those reports are added.
                 </span>
               </>
             ) : (
               <>
                 <AlertCircle className="w-4 h-4 shrink-0" style={{ color: '#B45309' }} />
                 <span>
-                  Live statistics are temporarily unavailable while connecting to the
-                  directory service.
+                  Live school totals are temporarily unavailable while connecting to the server.
                 </span>
               </>
             )}

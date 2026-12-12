@@ -22,23 +22,23 @@ export default async function HomePage() {
 
   const schoolsNetworkPhrase =
     townData.statsAvailable && typeof totalSchools === 'number'
-      ? `${totalSchools} active public schools`
-      : 'public schools across Liaquatabad Town';
+      ? `${totalSchools} government schools`
+      : 'government schools across Liaquatabad Town';
 
   const studentsPhrase =
     townData.statsAvailable && typeof enrolledStudents === 'number'
-      ? ` for ${enrolledStudents.toLocaleString()} actively enrolled students`
+      ? ` for our ${enrolledStudents.toLocaleString()} enrolled students`
       : '';
 
   return (
     <div>
-      {/* 02 & 03. Hero Section & Verified Live Statistics */}
+      {/* 02 & 03. Hero Section & School Statistics */}
       <HeroSection
         initialMetrics={townData.metrics}
         initialStatsAvailable={townData.statsAvailable}
       />
 
-      {/* 04. Live Public Notice Board (Real Non-Expired Announcements & Gazetted Holidays) */}
+      {/* 04. Public Notice Board */}
       <PublicNoticeBoard
         initialAnnouncement={townData.activeAnnouncement}
         initialHoliday={townData.upcomingHoliday}
@@ -48,7 +48,7 @@ export default async function HomePage() {
       {/* 05. Quick Services */}
       <QuickAccessTiles />
 
-      {/* 06. Institutional Mandate & Mission */}
+      {/* 06. About Our Schools & Mission */}
       <section
         id="about"
         className="section-padding"
@@ -56,67 +56,67 @@ export default async function HomePage() {
       >
         <div className="section-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Left: Institutional Mission */}
+            {/* Left: Mission Narrative */}
             <div>
               <span className="section-label">
                 <span
                   className="w-1.5 h-1.5 rounded-full inline-block"
                   style={{ backgroundColor: '#4B7F3A' }}
                 />
-                Institutional Mandate &amp; Mission
+                About Our Department
               </span>
               <h2 className="section-heading" style={{ fontFamily: 'var(--font-inter)' }}>
-                Education Department Liaquatabad Town
+                Education Department, Liaquatabad Town
               </h2>
               <p className="text-sm sm:text-base mt-4 leading-relaxed m-0" style={{ color: '#445668' }}>
-                Operating under Town Municipal Corporation (TMC) Liaquatabad, the Education
-                Department oversees {schoolsNetworkPhrase}, supporting universal free
-                schooling, structured curriculum delivery, daily attendance governance, and
-                transparent academic record-keeping{studentsPhrase}.
+                Part of Town Municipal Corporation (TMC) Liaquatabad, our department oversees{' '}
+                {schoolsNetworkPhrase}. We focus on free public education, accurate daily
+                attendance, strong classroom teaching, and clear communication with families
+                {studentsPhrase}.
               </p>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  'Sindh Education Governance Standards',
-                  'Role-Isolated Campus Accountability',
-                  'Verified Parent-School Coordination',
-                  'Digital Attendance & Leave Oversight',
-                ].map((complianceItem) => (
-                  <div key={complianceItem} className="flex items-start gap-2.5">
+                  'Free Public Schooling',
+                  'Verified Student & Attendance Records',
+                  'Clear Parent & School Communication',
+                  'Daily Staff & Student Attendance',
+                ].map((highlightItem) => (
+                  <div key={highlightItem} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#38662D' }} />
                     <span className="text-sm font-medium" style={{ color: '#445668' }}>
-                      {complianceItem}
+                      {highlightItem}
                     </span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: Institutional Network Card (No Fabricated Personal Names) */}
+            {/* Right: Town Network Overview */}
             <div className="glass-card p-6 sm:p-7" style={{ backgroundColor: '#F8FAF7' }}>
               <h3
                 className="font-bold text-base sm:text-lg flex items-center gap-2 mb-3.5 m-0"
                 style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
               >
                 <School className="w-5 h-5 shrink-0" style={{ color: '#38662D' }} />
-                <span>One Connected Education Network</span>
+                <span>Connected Schools Across Town</span>
               </h3>
               <p className="text-sm leading-relaxed m-0" style={{ color: '#445668' }}>
-                Municipal schools in Liaquatabad connect directly to the Town Directorate
-                platform, empowering Head Masters, teachers, support staff, students, and
-                verified parents to collaborate securely.
+                Every government school in Liaquatabad uses one shared platform, making it
+                simple for Head Masters, teachers, non-teaching staff, students, and
+                parents to stay connected.
               </p>
 
               <div className="mt-5 space-y-2.5">
                 {[
                   {
-                    label: 'Administrative Authority:',
+                    label: 'Town Office:',
                     value: 'Office of the Town Education Officer (DDO)',
                     valueColor: '#102033',
                   },
                   {
-                    label: 'Supervisory Coverage:',
-                    value: 'Boys, Girls & Co-Education Wings',
+                    label: 'Schools Served:',
+                    value: 'Boys, Girls & Co-Education Schools',
                     valueColor: '#38662D',
                   },
                 ].map((infoRow) => (
@@ -146,28 +146,28 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 07. Live Town Schools Directory (Backend Connected) */}
+      {/* 07. Live Town Schools Directory */}
       <SchoolFinder
         initialSchools={townData.schools}
         initialSchoolsAvailable={townData.schoolsAvailable}
       />
 
-      {/* 08. Academic & Co-Curricular Focus */}
+      {/* 08. Learning & Student Activities */}
       <EducationalPrograms />
 
-      {/* 09. Academic Calendar & Upcoming Town Holidays */}
+      {/* 09. School Calendar & Upcoming Holidays */}
       <EventsAndConferences
         initialHoliday={townData.upcomingHoliday}
         initialAnnouncement={townData.activeAnnouncement}
       />
 
-      {/* 10. Municipal Governance & Accountability Structure */}
+      {/* 10. School Leadership & Support Teams */}
       <LeadershipTeam />
 
-      {/* 11. Sindh Education Resource Hub */}
+      {/* 11. Textbooks & Study Resources */}
       <ResourceLibrary />
 
-      {/* 12. Campus Standards & Safeguarded Media Policy */}
+      {/* 12. Student Life & Privacy */}
       <CampusLifeGallery />
     </div>
   );

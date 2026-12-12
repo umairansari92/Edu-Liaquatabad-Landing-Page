@@ -21,9 +21,6 @@ import {
   sanitizePublicHoliday,
 } from '../lib/publicData.js';
 
-/**
- * Formats paragraphs cleanly while preserving all notice text.
- */
 function splitParagraphs(text) {
   if (typeof text !== 'string') return [];
   return text
@@ -33,10 +30,9 @@ function splitParagraphs(text) {
 }
 
 /**
- * 04 — Official Public Notice Board
- * Combines live, non-expired town announcements (GET /api/v1/announcements/active)
- * and active upcoming gazetted holidays/closures (HolidayCalendar via /api/v1/public/town-stats).
- * Enforces expiry client-side and server-side so ended announcements/holidays vanish automatically.
+ * 04 — Public Notice Board
+ * Displays current active public notices and scheduled school holidays.
+ * Automatically removes notices once their active window ends.
  */
 export default function PublicNoticeBoard({
   initialAnnouncement = null,
@@ -114,7 +110,6 @@ export default function PublicNoticeBoard({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedNotice]);
 
-  // Assemble strictly real, non-expired public notices
   const noticeItems = [];
 
   if (announcement) {
@@ -124,21 +119,21 @@ export default function PublicNoticeBoard({
       type: announcement.type,
       badge:
         announcement.type === 'CRITICAL'
-          ? 'Urgent Executive Order'
+          ? 'Urgent Notice'
           : announcement.type === 'HOLIDAY'
-            ? 'Official Holiday Order'
+            ? 'Holiday Notice'
             : announcement.type === 'EVENT'
-              ? 'Town Educational Event'
-              : 'Departmental Directive',
+              ? 'Town Event'
+              : 'Department Notice',
       title: announcement.title,
       message: announcement.message,
       dateLabel: announcement.eventDate
-        ? `Effective: ${announcement.eventDate}`
+        ? `Date: ${announcement.eventDate}`
         : announcement.createdAt
-          ? `Published: ${String(announcement.createdAt).slice(0, 10)}`
+          ? `Posted: ${String(announcement.createdAt).slice(0, 10)}`
           : null,
       expiresLabel: announcement.expiresAt
-        ? `Valid until: ${String(announcement.expiresAt).slice(0, 10)}`
+        ? `Active until: ${String(announcement.expiresAt).slice(0, 10)}`
         : null,
       authorityName: announcement.announcerName,
       authorityTitle: announcement.announcerDesignation,
@@ -160,13 +155,13 @@ export default function PublicNoticeBoard({
       badge:
         holiday.holidayType === 'RAIN_EMERGENCY' || holiday.holidayType === 'EMERGENCY_CLOSURE'
           ? 'Emergency School Closure'
-          : 'Gazetted Holiday Notice',
+          : 'Public Holiday Notice',
       title: holiday.title,
       message: holiday.reason,
-      dateLabel: `Schedule: ${dateRange}`,
+      dateLabel: `Dates: ${dateRange}`,
       expiresLabel: holiday.endDate ? `Ends: ${holiday.endDate}` : null,
-      authorityName: 'Town Education Directorate',
-      authorityTitle: 'Education Department Administration',
+      authorityName: 'Town Education Office',
+      authorityTitle: 'Education Department',
       attachmentUrl: null,
       attachmentName: null,
     });
@@ -211,15 +206,14 @@ export default function PublicNoticeBoard({
           <div className="max-w-2xl">
             <span className="section-label">
               <Bell className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-              Live Public Notice Board
+              Notice Board
             </span>
             <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-              Official Notices &amp; Directorate Announcements
+              Notices &amp; Announcements
             </h2>
             <p className="text-sm sm:text-base mt-2 m-0 leading-relaxed" style={{ color: '#445668' }}>
-              Active town-wide public circulars, admission schedules, and official school
-              closure notices. Expired items are automatically removed once their notice
-              period ends.
+              Check current public notices, holiday announcements, and important updates for
+              schools in Liaquatabad Town. Expired notices are removed automatically.
             </p>
           </div>
 
@@ -232,10 +226,10 @@ export default function PublicNoticeBoard({
               aria-label="Refresh public notices"
             >
               <RefreshCw className={`w-4 h-4 shrink-0 ${isRefreshing ? 'animate-spin' : ''}`} />
-              <span>{isRefreshing ? 'Syncing...' : 'Refresh'}</span>
+              <span>{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
             </button>
             <a href={`${portalUrl}/login`} className="btn-primary text-xs sm:text-sm">
-              <span>Portal Circulars</span>
+              <span>View Notices in Portal</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
@@ -249,22 +243,21 @@ export default function PublicNoticeBoard({
           >
             <AlertCircle className="w-9 h-9 mx-auto" style={{ color: '#B45309' }} />
             <h3 className="text-base font-bold m-0" style={{ color: '#102033' }}>
-              Notice Board Temporarily Unavailable
+              Notice Board Unavailable
             </h3>
             <p className="text-sm m-0 leading-relaxed" style={{ color: '#445668' }}>
-              Could not reach the live notice service right now. Please try again in a
-              moment or sign in to the school portal.
+              We couldn&apos;t load public notices right now. Please try again in a moment,
+              or sign in to the school portal.
             </p>
             <button
               type="button"
               onClick={() => loadNoticeBoard(true)}
               className="btn-secondary text-xs"
             >
-              Retry Sync
+              Try Again
             </button>
           </div>
         ) : noticeItems.length === 0 ? (
-          /* Honest Empty State (Zero Active / Non-Expired Public Notices) */
           <div
             className="rounded-3xl p-7 sm:p-10 text-center space-y-3"
             style={{
@@ -279,23 +272,20 @@ export default function PublicNoticeBoard({
               <Inbox className="w-6 h-6" style={{ color: '#38662D' }} />
             </div>
             <h3 className="text-base sm:text-lg font-bold m-0" style={{ color: '#102033' }}>
-              No Active Town-Wide Notices Right Now
+              No Current Notices
             </h3>
             <p className="text-sm max-w-xl mx-auto leading-relaxed m-0" style={{ color: '#445668' }}>
-              When Town Education administrators publish a public notice, exam schedule,
-              or gazetted school holiday, it appears here automatically during its active
-              period. Students, parents, and faculty can view school-specific circulars
-              inside the portal.
+              There are no active town-wide notices or holiday announcements right now. Check
+              back later, or sign in to the portal to view notices for your school.
             </p>
             <div className="pt-2">
               <a href={`${portalUrl}/login`} className="btn-secondary text-xs sm:text-sm">
-                <span>View School Circulars in Portal</span>
+                <span>Sign In to View School Notices</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
           </div>
         ) : (
-          /* Active Public Notices Cards */
           <div className="grid grid-cols-1 gap-4">
             {noticeItems.map((item) => {
               const theme = badgeThemes[item.type] || badgeThemes.INFO;
@@ -353,7 +343,7 @@ export default function PublicNoticeBoard({
 
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs" style={{ color: '#4E6275' }}>
                         <span>
-                          Issued by: <strong style={{ color: '#102033' }}>{item.authorityName}</strong> ({item.authorityTitle})
+                          Posted by: <strong style={{ color: '#102033' }}>{item.authorityName}</strong> ({item.authorityTitle})
                         </span>
                         {item.expiresLabel && <span>{item.expiresLabel}</span>}
                       </div>
@@ -368,7 +358,7 @@ export default function PublicNoticeBoard({
                         }}
                         className="btn-secondary w-full sm:w-auto text-xs sm:text-sm"
                       >
-                        <span>Read Complete Notice</span>
+                        <span>Read Full Notice</span>
                         <ArrowRight className="w-4 h-4 shrink-0" />
                       </button>
                     </div>
@@ -379,7 +369,7 @@ export default function PublicNoticeBoard({
           </div>
         )}
 
-        {/* Accessible Full Notice Dialog */}
+        {/* Full Notice Dialog */}
         {selectedNotice && (
           <div
             role="dialog"
@@ -439,7 +429,7 @@ export default function PublicNoticeBoard({
                   type="button"
                   onClick={() => setSelectedNotice(null)}
                   className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors cursor-pointer bg-white hover:bg-[#E3F0DC] border border-[#4B7F3A]/20 text-[#102033]"
-                  aria-label="Close notice details"
+                  aria-label="Close notice"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -457,7 +447,7 @@ export default function PublicNoticeBoard({
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: '#38662D' }} />
                     <span style={{ color: '#445668' }}>
-                      Authority: <strong style={{ color: '#102033' }}>{selectedNotice.authorityName}</strong> ({selectedNotice.authorityTitle})
+                      Posted by: <strong style={{ color: '#102033' }}>{selectedNotice.authorityName}</strong> ({selectedNotice.authorityTitle})
                     </span>
                   </div>
                   {selectedNotice.expiresLabel && (
@@ -488,7 +478,7 @@ export default function PublicNoticeBoard({
                       className="btn-secondary text-xs sm:text-sm"
                     >
                       <ExternalLink className="w-4 h-4 shrink-0" />
-                      <span>{selectedNotice.attachmentName || 'View Official Attachment'}</span>
+                      <span>{selectedNotice.attachmentName || 'View Attachment'}</span>
                     </a>
                   </div>
                 )}
@@ -503,7 +493,7 @@ export default function PublicNoticeBoard({
                     onClick={() => setSelectedNotice(null)}
                     className="btn-primary text-xs py-2 px-5"
                   >
-                    Close Notice
+                    Close
                   </button>
                 </div>
               </div>

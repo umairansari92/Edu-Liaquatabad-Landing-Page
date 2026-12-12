@@ -74,7 +74,7 @@ export default function AnnouncementBar({
       tagTextColor: '#FFFFFF',
       actionTextColor: '#FFFFFF',
       iconElement: <AlertCircle className="w-3.5 h-3.5 shrink-0" />,
-      tagLabel: 'Urgent Alert',
+      tagLabel: 'Urgent Notice',
       shouldPulse: true,
     },
     HOLIDAY: {
@@ -141,7 +141,7 @@ export default function AnnouncementBar({
 
   return (
     <aside
-      aria-label="Official Public Announcement"
+      aria-label="Current announcement"
       style={{
         backgroundColor: currentTheme.backgroundColor,
         position: 'relative',

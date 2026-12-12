@@ -24,12 +24,11 @@ export default function NotFound() {
           Page Not Found
         </h1>
         <p className="text-sm m-0 leading-relaxed" style={{ color: '#445668' }}>
-          The civic portal resource or official documentation page you are looking
-          for does not exist or has been relocated.
+          The page you are looking for doesn&apos;t exist or may have moved.
         </p>
         <div className="pt-2">
           <Link href="/" className="btn-primary text-xs sm:text-sm">
-            Return to Civic Home
+            Back to Home
           </Link>
         </div>
       </div>

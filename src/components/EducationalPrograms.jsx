@@ -3,33 +3,33 @@
 import React from 'react';
 import { Sparkles, Microscope, BookOpenCheck, Trophy, ArrowRight, Bell } from 'lucide-react';
 
-const departmentalPillars = [
+const schoolPrograms = [
   {
     id: 'stem',
     icon: Microscope,
-    tag: 'STEM & Inquiry',
-    title: 'Science & Digital Skills Initiatives',
+    tag: 'Science & Computers',
+    title: 'Science & Digital Learning',
     summary:
-      'Schools coordinate practical classroom science demonstrations, foundational computing exposure, and analytical problem-solving across secondary and elementary grades.',
-    scopeNote: 'Primary, Elementary & Secondary Campuses',
+      'Hands-on science lessons, classroom demonstrations, and basic computer skills in primary and secondary classes.',
+    scopeNote: 'Primary, Elementary & Secondary Schools',
   },
   {
     id: 'literacy',
     icon: BookOpenCheck,
-    tag: 'Oratory & Literacy',
-    title: 'Urdu, English & Sindhi Reading Programs',
+    tag: 'Reading & Writing',
+    title: 'Urdu, English & Sindhi Reading',
     summary:
-      'Multilingual reading corners, handwriting drives, and classroom debates strengthen comprehension and communication across all three Sindh instruction mediums.',
-    scopeNote: 'All Class Levels (ECCE – Class XII)',
+      'Guided reading corners, writing practice, and speaking activities in Urdu, English, and Sindhi across all grades.',
+    scopeNote: 'All Classes (Kachi to Class XII)',
   },
   {
     id: 'sports',
     icon: Trophy,
-    tag: 'Athletics & Wellness',
-    title: 'Physical Education & Healthy Campuses',
+    tag: 'Sports & Health',
+    title: 'Sports & Student Health',
     summary:
-      'Guided morning assemblies, physical fitness activities, and school health awareness support holistic student well-being throughout the academic session.',
-    scopeNote: 'Scheduled by Individual Campuses',
+      'Morning physical activity, school games, and basic health awareness to help students stay active and well.',
+    scopeNote: 'Organized at Each School',
   },
 ];
 
@@ -45,24 +45,24 @@ export default function EducationalPrograms() {
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="section-label justify-center">
             <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: '#4B7F3A' }} />
-            Academic &amp; Co-Curricular Focus
+            Student Activities
           </span>
           <h2 className="section-heading mt-1" style={{ fontFamily: 'var(--font-inter)' }}>
-            Educational Programs &amp; Student Development
+            Learning &amp; Student Activities
           </h2>
           <p className="text-sm sm:text-base mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-            Core learning and co-curricular focus areas supported across municipal
-            government schools in Liaquatabad Town.
+            Core learning programs and student activities offered across public schools in
+            Liaquatabad Town.
           </p>
         </div>
 
-        {/* Departmental Program Pillars (Editorial — Zero Fabricated Dates or Stock Photos) */}
+        {/* Program Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {departmentalPillars.map((pillar) => {
-            const Icon = pillar.icon;
+          {schoolPrograms.map((program) => {
+            const Icon = program.icon;
             return (
               <article
-                key={pillar.id}
+                key={program.id}
                 className="glass-card glass-card-interactive p-6 flex flex-col justify-between bg-[#F8FAF7]"
                 style={{ borderRadius: '20px' }}
               >
@@ -82,7 +82,7 @@ export default function EducationalPrograms() {
                         border: '1px solid #C9DFBC',
                       }}
                     >
-                      {pillar.tag}
+                      {program.tag}
                     </span>
                   </div>
 
@@ -90,11 +90,11 @@ export default function EducationalPrograms() {
                     className="text-base sm:text-lg font-bold leading-snug m-0"
                     style={{ color: '#102033', fontFamily: 'var(--font-inter)' }}
                   >
-                    {pillar.title}
+                    {program.title}
                   </h3>
 
                   <p className="text-sm mt-2.5 leading-relaxed m-0" style={{ color: '#445668' }}>
-                    {pillar.summary}
+                    {program.summary}
                   </p>
                 </div>
 
@@ -105,14 +105,14 @@ export default function EducationalPrograms() {
                     color: '#38662D',
                   }}
                 >
-                  {pillar.scopeNote}
+                  {program.scopeNote}
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* Link to Official Schedules on Notice Board */}
+        {/* Link to Official Notice Board */}
         <div
           className="mt-8 p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           style={{
@@ -123,12 +123,12 @@ export default function EducationalPrograms() {
           <div className="flex items-start sm:items-center gap-3">
             <Bell className="w-5 h-5 shrink-0 mt-0.5 sm:mt-0" style={{ color: '#38662D' }} />
             <p className="text-xs sm:text-sm m-0" style={{ color: '#1B3E20' }}>
-              Official inter-school gala dates, schedules, and circulars appear on the
-              Public Notice Board when announced by the Education Directorate.
+              Check the Notice Board for upcoming town-wide events, competitions, and
+              official dates.
             </p>
           </div>
           <a href="#notice-board" className="btn-secondary text-xs sm:text-sm shrink-0">
-            <span>Check Notice Board</span>
+            <span>Go to Notice Board</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </a>
         </div>
